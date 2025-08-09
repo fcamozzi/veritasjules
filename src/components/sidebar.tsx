@@ -67,7 +67,7 @@ export function AppSidebar() {
                     pathname.startsWith(item.href) && "bg-accent text-accent-foreground"
                   )}
                 >
-                  <item.icon className={cn("h-5 w-5", pathname.startsWith(item.href) ? "text-accent-foreground" : "text-primary" )} />
+                  <item.icon className={cn("h-5 w-5", pathname.startsWith(item.href) ? "text-accent-foreground" : "text-secondary" )} />
                   <span className="sr-only">{item.label}</span>
                 </Link>
               </TooltipTrigger>
