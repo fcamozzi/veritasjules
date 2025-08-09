@@ -18,6 +18,7 @@ import {
   Trash2,
   ClipboardCheck,
   Landmark,
+  Archive,
 } from "lucide-react";
 
 import {
@@ -50,7 +51,7 @@ const navItems = [
   { href: "/action-plans", icon: Siren, label: "Planos de Ação e Contingência" },
   { href: "/resources", icon: Library, label: "Base de Conhecimento" },
   { href: "/assessment", icon: ClipboardCheck, label: "Autoavaliação" },
-  { href: "/library", icon: Library, label: "Biblioteca" },
+  { href: "/library", icon: Archive, label: "Biblioteca" },
   { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
   { href: "/trash", icon: Trash2, label: "Lixeira" },
 ];
@@ -119,7 +120,7 @@ export function AppHeader() {
                 href={item.href}
                 className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
               >
-                <item.icon className="h-5 w-5" />
+                <item.icon className="h-5 w-5 text-primary" />
                 {item.label}
               </Link>
             ))}

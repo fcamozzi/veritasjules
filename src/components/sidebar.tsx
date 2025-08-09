@@ -16,6 +16,7 @@ import {
   User,
   ClipboardCheck,
   Landmark,
+  Archive,
 } from "lucide-react";
 
 import {
@@ -37,7 +38,7 @@ const navItems = [
   { href: "/action-plans", icon: Siren, label: "Planos de Ação e Contingência" },
   { href: "/resources", icon: Library, label: "Base de Conhecimento" },
   { href: "/assessment", icon: ClipboardCheck, label: "Autoavaliação" },
-  { href: "/library", icon: Library, label: "Biblioteca" },
+  { href: "/library", icon: Archive, label: "Biblioteca" },
   { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
   { href: "/trash", icon: Trash2, label: "Lixeira" },
 ];
@@ -66,7 +67,7 @@ export function AppSidebar() {
                     pathname.startsWith(item.href) && "bg-accent text-accent-foreground"
                   )}
                 >
-                  <item.icon className="h-5 w-5" />
+                  <item.icon className={cn("h-5 w-5", pathname.startsWith(item.href) ? "text-accent-foreground" : "text-primary" )} />
                   <span className="sr-only">{item.label}</span>
                 </Link>
               </TooltipTrigger>
