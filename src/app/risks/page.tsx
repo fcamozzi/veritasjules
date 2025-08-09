@@ -84,7 +84,7 @@ export default function RisksPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[80px]">ID</TableHead>
+                  <TableHead className="w-[80px] text-center">ID</TableHead>
                   <TableHead className="min-w-[250px]">Nome do Risco</TableHead>
                   <TableHead>Categoria</TableHead>
                   <TableHead>Probabilidade</TableHead>
@@ -98,7 +98,11 @@ export default function RisksPage() {
               <TableBody>
                 {mockRisks.map((risk) => (
                   <TableRow key={risk.id}>
-                    <TableCell className="font-medium bg-yellow-200 text-black text-center">{risk.id}</TableCell>
+                    <TableCell className="text-center">
+                      <span className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md">
+                        {risk.id}
+                      </span>
+                    </TableCell>
                     <TableCell className="font-medium">{risk.name}</TableCell>
                     <TableCell>
                       <Badge variant="secondary" className="bg-gray-700 text-white">{risk.category}</Badge>
