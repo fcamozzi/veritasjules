@@ -1,3 +1,4 @@
+
 "use client";
 
 import { File, MoreHorizontal, PlusCircle } from "lucide-react";
@@ -65,7 +66,7 @@ export default function ActionPlansPage() {
                 {data.map((item) => (
                 <TableRow key={item.id}>
                     <TableCell className="font-medium">
-                        <Badge variant="outline">{item.id}</Badge>
+                        <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">{item.id}</Badge>
                     </TableCell>
                     <TableCell>{item.title}</TableCell>
                     <TableCell>
@@ -115,7 +116,7 @@ export default function ActionPlansPage() {
                 {data.map((item) => (
                 <TableRow key={item.id}>
                     <TableCell className="font-medium">
-                        <Badge variant="outline">{item.id}</Badge>
+                        <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">{item.id}</Badge>
                     </TableCell>
                     <TableCell>{item.title}</TableCell>
                      <TableCell>
