@@ -21,23 +21,22 @@ export interface Requirement {
 }
 
 
-export interface Risk {
+export type Risk = {
   id: string;
-  title: string;
-  description: string;
-  category: 'Operacional' | 'Financeiro' | 'Regulatório' | 'Reputacional' | 'Estratégico';
-  probability: 1 | 2 | 3 | 4 | 5;
-  impact: 1 | 2 | 3 | 4 | 5;
-  riskLevel: 'Baixo' | 'Médio' | 'Alto' | 'Crítico';
-  status: 'Ativo' | 'Mitigado' | 'Monitorado' | 'Arquivado';
-  owner: string;
-  dueDate: Date;
-  createdAt: Date;
-  updatedAt: Date;
-  attachments: string[];
-  actionPlans: string[];
-  auditTrail: AuditEntry[];
-}
+  name: string;
+  category: string;
+  probability: {
+    level: number;
+    label: string;
+  };
+  impact: {
+    level: number;
+    label: string;
+  };
+  level: 'BAIXO' | 'MÉDIO' | 'ALTO';
+  responsible: string;
+  status: 'Em Mitigação' | 'Monitoramento' | 'Mitigado' | 'Identificado';
+};
 
 export interface Framework {
   id: string;

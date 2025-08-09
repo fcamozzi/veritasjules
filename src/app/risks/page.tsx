@@ -1,10 +1,9 @@
-import { File, ListFilter, MoreHorizontal, PlusCircle } from "lucide-react";
+import { File, ListFilter, MoreHorizontal, Pencil, PlusCircle, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -19,15 +18,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { mockRisks } from "@/lib/mock-data";
-import { RiskHeatmap } from "@/components/risks/risk-heatmap";
+import { cn } from "@/lib/utils";
 
-const getBadgeVariant = (status: 'Aberto' | 'Em Mitigação' | 'Fechado') => {
+const getStatusBadgeVariant = (status: 'Em Mitigação' | 'Monitoramento' | 'Mitigado' | 'Identificado') => {
   switch (status) {
-    case 'Aberto': return 'destructive';
-    case 'Em Mitigação': return 'secondary';
-    case 'Fechado': return 'default';
+    case 'Identificado': return 'bg-red-500 text-white';
+    case 'Em Mitigação': return 'bg-yellow-500 text-black';
+    case 'Monitoramento': return 'bg-blue-500 text-white';
+    case 'Mitigado': return 'bg-green-500 text-white';
+    default: return 'bg-gray-500 text-white';
+  }
+};
+
+const getLevelBadgeVariant = (level: 'BAIXO' | 'MÉDIO' | 'ALTO') => {
+  switch (level) {
+    case 'BAIXO': return 'bg-green-600 text-white';
+    case 'MÉDIO': return 'bg-yellow-600 text-black';
+    case 'ALTO': return 'bg-red-600 text-white';
     default: return 'outline';
   }
 };
@@ -35,30 +44,15 @@ const getBadgeVariant = (status: 'Aberto' | 'Em Mitigação' | 'Fechado') => {
 export default function RisksPage() {
   return (
     <Tabs defaultValue="all">
-      <div className="flex items-center">
-        <TabsList>
-          <TabsTrigger value="all">Matriz de Risco</TabsTrigger>
-          <TabsTrigger value="heatmap">Visualização Gráfica</TabsTrigger>
-        </TabsList>
+      <div className="flex items-center mb-4">
+        <CardTitle>Riscos Identificados ({mockRisks.length})</CardTitle>
         <div className="ml-auto flex items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 gap-1">
-                <ListFilter className="h-3.5 w-3.5" />
-                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                  Filtro
-                </span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filtrar por</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem checked>
-                Ativo
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>Arquivado</DropdownMenuCheckboxItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Button size="sm" variant="outline" className="h-8 gap-1">
+            <ListFilter className="h-3.5 w-3.5" />
+            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+              Filtro
+            </span>
+          </Button>
           <Button size="sm" variant="outline" className="h-8 gap-1">
             <File className="h-3.5 w-3.5" />
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
@@ -75,78 +69,62 @@ export default function RisksPage() {
       </div>
       <TabsContent value="all">
         <Card>
-          <CardHeader>
-            <CardTitle>Gestão de Riscos</CardTitle>
-            <CardDescription>
-              Gerencie os riscos identificados, planeje mitigações e acompanhe o status.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+          <CardContent className="p-0">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Risco</TableHead>
+                  <TableHead className="w-[80px]">ID</TableHead>
+                  <TableHead className="min-w-[250px]">Nome do Risco</TableHead>
                   <TableHead>Categoria</TableHead>
                   <TableHead>Probabilidade</TableHead>
                   <TableHead>Impacto</TableHead>
+                  <TableHead>Nível</TableHead>
+                  <TableHead>Responsável</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="hidden md:table-cell">Plano de Mitigação</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Ações</span>
-                  </TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {mockRisks.map((risk) => (
                   <TableRow key={risk.id}>
-                    <TableCell className="font-medium">{risk.risk}</TableCell>
+                    <TableCell className="font-medium text-muted-foreground">{risk.id}</TableCell>
+                    <TableCell className="font-medium">{risk.name}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{risk.category}</Badge>
-                    </TableCell>
-                    <TableCell>{risk.probability}</TableCell>
-                    <TableCell>{risk.impact}</TableCell>
-                    <TableCell>
-                      <Badge variant={getBadgeVariant(risk.status)}>{risk.status}</Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell max-w-sm truncate">
-                      {risk.mitigationPlan}
+                      <Badge variant="secondary" className="bg-gray-700 text-white">{risk.category}</Badge>
                     </TableCell>
                     <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                          <DropdownMenuItem>Editar</DropdownMenuItem>
-                          <DropdownMenuItem>Planejar Mitigação</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem className="text-destructive">
-                            Deletar
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <div className="flex items-center gap-2">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-700 text-xs font-bold text-white">{risk.probability.level}</span>
+                          <span>{risk.probability.label}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-700 text-xs font-bold text-white">{risk.impact.level}</span>
+                          <span>{risk.impact.label}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="default" className={cn('font-bold', getLevelBadgeVariant(risk.level))}>{risk.level}</Badge>
+                    </TableCell>
+                     <TableCell>{risk.responsible}</TableCell>
+                    <TableCell>
+                      <Badge variant="default" className={cn(getStatusBadgeVariant(risk.status))}>{risk.status}</Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Pencil className="h-4 w-4" />
+                         <span className="sr-only">Editar</span>
+                      </Button>
+                       <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Trash2 className="h-4 w-4" />
+                         <span className="sr-only">Deletar</span>
+                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </CardContent>
-        </Card>
-      </TabsContent>
-      <TabsContent value="heatmap">
-         <Card>
-          <CardHeader>
-            <CardTitle>Heatmap de Riscos</CardTitle>
-            <CardDescription>
-              Visualização gráfica da matriz de riscos por probabilidade e impacto.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <RiskHeatmap risks={mockRisks} />
           </CardContent>
         </Card>
       </TabsContent>
