@@ -48,17 +48,6 @@ export default function RisksPage() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Visualização de Riscos - Gráfico de Barras</CardTitle>
-          <CardDescription>
-            Visualização gráfica dos riscos identificados.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <RiskVisualizationChart risks={mockRisks} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
           <CardTitle>Riscos Identificados ({mockRisks.length})</CardTitle>
           <CardDescription>
             Matriz de riscos para identificação, análise e tratamento de ameaças.
@@ -111,6 +100,17 @@ export default function RisksPage() {
               ))}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Visualização de Riscos - Gráfico de Barras</CardTitle>
+          <CardDescription>
+            Visualização gráfica dos riscos identificados.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RiskVisualizationChart risks={mockRisks} />
         </CardContent>
       </Card>
     </div>
