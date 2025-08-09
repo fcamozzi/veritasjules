@@ -40,19 +40,20 @@ import {
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/compliance", icon: Landmark, label: "Compliance e seus Pilares" },
-  { href: "/risks", icon: GanttChartSquare, label: "Gestão de Riscos" },
-  { href: "/risks/analysis", icon: SearchX, label: "Análise de Inconsistências" },
-  { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },
-  { href: "/action-plans", icon: Siren, label: "Planos de Ação e Contingência" },
-  { href: "/resources", icon: Library, label: "Base de Conhecimento" },
-  { href: "/assessment", icon: ClipboardCheck, label: "Autoavaliação" },
-  { href: "/library", icon: Library, label: "Biblioteca" },
-  { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
-  { href: "/trash", icon: Trash2, label: "Lixeira" },
+  { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard", className: "text-blue-500" },
+  { href: "/compliance", icon: Landmark, label: "Compliance e seus Pilares", className: "text-green-600" },
+  { href: "/risks", icon: GanttChartSquare, label: "Gestão de Riscos", className: "text-orange-500" },
+  { href: "/risks/analysis", icon: SearchX, label: "Análise de Inconsistências", className: "text-red-600" },
+  { href: "/policies", icon: BookCopy, label: "Gestão de Políticas", className: "text-blue-500" },
+  { href: "/action-plans", icon: Siren, label: "Planos de Ação e Contingência", className: "text-yellow-600" },
+  { href: "/resources", icon: Library, label: "Base de Conhecimento", className: "text-green-600" },
+  { href: "/assessment", icon: ClipboardCheck, label: "Autoavaliação", className: "text-indigo-500" },
+  { href: "/library", icon: Library, label: "Biblioteca", className: "text-indigo-500" },
+  { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas", className: "text-purple-500" },
+  { href: "/trash", icon: Trash2, label: "Lixeira", className: "text-gray-500" },
 ];
 
 function BreadcrumbNav() {
@@ -119,7 +120,7 @@ export function AppHeader() {
                 href={item.href}
                 className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
               >
-                <item.icon className="h-5 w-5" />
+                <item.icon className={cn("h-5 w-5", item.className)} />
                 {item.label}
               </Link>
             ))}
