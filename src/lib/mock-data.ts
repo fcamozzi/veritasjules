@@ -1,4 +1,4 @@
-import type { Risk, Policy, Resource, ActionPlan } from './types';
+import type { Risk, Policy, Resource, ActionPlan, AssessmentPillar, CompletedAssessment } from './types';
 
 const calculateRiskLevel = (probability: number, impact: number): 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO' => {
   const score = probability * impact;
@@ -91,4 +91,71 @@ export const mockResources: Resource[] = [
     { id: 'RES003', title: 'Norma ISO 27001', type: 'standard', description: 'Padrão internacional para sistemas de gestão de segurança da informação.', tags: ['iso27001', 'segurança', 'padrão'], url: '#' },
     { id: 'RES004', title: 'Checklist de Compliance Trabalhista', type: 'document', description: 'Um checklist prático para garantir a conformidade com as leis trabalhistas.', tags: ['trabalhista', 'legal', 'checklist'], url: '#' },
     { id: 'RES005', title: 'Introdução à Governança Corporativa', type: 'video', description: 'Vídeo explicativo sobre os conceitos fundamentais de governança.', tags: ['governança', 'video', 'princípios'], url: '#' },
+];
+
+
+export const mockAssessmentPillars: AssessmentPillar[] = [
+  {
+    id: 'p1',
+    title: 'Governança e Estratégia',
+    questions: [
+      { id: 'q1', question: 'A responsabilidade pela gestão de riscos está claramente definida e atribuída (ex: Comitê de Riscos)?' },
+      { id: 'q2', question: 'Existe uma política de gestão de riscos formalizada, aprovada e comunicada?' },
+      { id: 'q3', question: 'O apetite a risco da organização está definido e alinhado com a estratégia de negócios?' },
+    ],
+  },
+  {
+    id: 'p2',
+    title: 'Cultura e Conscientização',
+    questions: [
+      { id: 'q4', question: 'A alta administração demonstra ativamente seu compromisso com a gestão de riscos (tone at the top)?' },
+      { id: 'q5', question: 'Existem programas de treinamento contínuo sobre riscos para os colaboradores?' },
+      { id: 'q6', question: 'A comunicação sobre riscos é transparente e encoraja os colaboradores a reportar preocupações?' },
+    ],
+  },
+  {
+    id: 'p3',
+    title: 'Processo e Metodologia',
+    questions: [
+      { id: 'q7', question: 'O processo de identificação de riscos é sistemático e cobre todas as áreas críticas da organização?' },
+      { id: 'q8', question: 'A metodologia de avaliação de riscos (probabilidade e impacto) é consistente e bem definida?' },
+      { id: 'q9', question: 'Os planos de resposta aos riscos são documentados, monitorados e atualizados regularmente?' },
+    ],
+  },
+    {
+    id: 'p4',
+    title: 'Tecnologia e Ferramentas',
+    questions: [
+      { id: 'q10', question: 'A organização utiliza uma plataforma centralizada para registrar e monitorar os riscos?' },
+      { id: 'q11', question: 'Os principais indicadores de risco (KRIs) são monitorados por meio de dashboards ou relatórios automatizados?' },
+      { id: 'q12', question: 'As ferramentas de gestão de riscos estão integradas com outros sistemas relevantes (ex: auditoria, compliance)?' },
+    ],
+  },
+];
+
+export const mockCompletedAssessments: CompletedAssessment[] = [
+  {
+    id: 'A001',
+    date: '2024-06-01',
+    user: 'Admin',
+    scores: {
+      p1: { score: 75, title: 'Governança e Estratégia' },
+      p2: { score: 60, title: 'Cultura e Conscientização' },
+      p3: { score: 80, title: 'Processo e Metodologia' },
+      p4: { score: 50, title: 'Tecnologia e Ferramentas' },
+    },
+    overallScore: 66,
+  },
+    {
+    id: 'A002',
+    date: '2023-12-15',
+    user: 'Admin',
+    scores: {
+      p1: { score: 65, title: 'Governança e Estratégia' },
+      p2: { score: 55, title: 'Cultura e Conscientização' },
+      p3: { score: 70, title: 'Processo e Metodologia' },
+      p4: { score: 40, title: 'Tecnologia e Ferramentas' },
+    },
+    overallScore: 58,
+  },
 ];

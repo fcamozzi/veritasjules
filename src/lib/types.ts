@@ -79,3 +79,31 @@ export type Resource = {
   tags: string[];
   url: string;
 };
+
+export type AssessmentQuestion = {
+  id: string;
+  question: string;
+};
+
+export type AssessmentPillar = {
+  id: string;
+  title: string;
+  questions: AssessmentQuestion[];
+};
+
+export type AssessmentAnswers = {
+  [questionId: string]: number;
+};
+
+export type CompletedAssessment = {
+  id: string;
+  date: string;
+  user: string; // ou um objeto User mais complexo
+  scores: {
+    [pillarId: string]: {
+      score: number;
+      title: string;
+    };
+  };
+  overallScore: number;
+};
