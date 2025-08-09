@@ -37,7 +37,9 @@ const prompt = ai.definePrompt({
 
 Problema: {{{complianceProblem}}}
 
-Por favor, liste as políticas sugeridas em português, com uma breve explicação de cada uma, e classifique-as por relevância. Inclua também uma breve explicação de termos extrangeiros em balões de texto.
+Por favor, liste as políticas sugeridas em português, com uma breve explicação de cada uma, e classifique-as por relevância. 
+Para termos estrangeiros ou jargões técnicos, use o seguinte formato para fornecer uma explicação: "<Termo>Termo a ser explicado</Termo><Explicação>Explicação do termo</Explicação>".
+Use ** para destacar partes importantes do texto.
 `,
 });
 
