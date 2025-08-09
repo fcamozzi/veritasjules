@@ -1,9 +1,14 @@
 import AppLayout from '@/components/app-layout';
+import { RiskProvider } from '@/contexts/risk-context';
 
 export default function TrashLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <AppLayout>{children}</AppLayout>;
+  return (
+    <RiskProvider>
+        <AppLayout>{children}</AppLayout>
+    </RiskProvider>
+    );
 }

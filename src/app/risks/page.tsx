@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -17,7 +16,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockRisks } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { RiskVisualizationChart } from "@/components/charts/risk-visualization-chart";
 import type { Risk } from "@/lib/types";
@@ -29,7 +27,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useToast } from "@/hooks/use-toast";
+import { useRisks } from "@/contexts/risk-context";
 
 
 const getProbabilityColor = (level: number) => {
@@ -60,21 +58,7 @@ const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
 };
 
 export default function RisksPage() {
-  const { toast } = useToast();
-  const [risks, setRisks] = useState<Risk[]>(mockRisks);
-
-  const handleMoveToTrash = (riskId: string) => {
-    const riskToMove = risks.find((r) => r.id === riskId);
-    if (riskToMove) {
-      setRisks(risks.filter((r) => r.id !== riskId));
-      // In a real app, you'd likely also call an API to update the backend
-      // and move the risk to a "trash" state or collection.
-      toast({
-        title: "Risco movido para a lixeira",
-        description: `O risco "${riskToMove.name}" foi movido.`,
-      });
-    }
-  };
+  const { activeRisks, moveToTrash } = useRisks();
 
   const renderRisksTable = (data: Risk[]) => (
     <Table>
@@ -133,7 +117,7 @@ export default function RisksPage() {
                     </Tooltip>
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => handleMoveToTrash(risk.id)}>
+                        <Button variant="ghost" size="icon" onClick={() => moveToTrash(risk.id)}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </TooltipTrigger>
@@ -154,7 +138,7 @@ export default function RisksPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
            <div>
-            <CardTitle>Riscos Identificados ({risks.length})</CardTitle>
+            <CardTitle>Riscos Identificados ({activeRisks.length})</CardTitle>
             <CardDescription>
               Matriz de riscos para identificação, análise e tratamento de ameaças.
             </CardDescription>
@@ -165,8 +149,8 @@ export default function RisksPage() {
             </Button>
         </CardHeader>
         <CardContent>
-            {risks.length > 0 ? (
-                renderRisksTable(risks)
+            {activeRisks.length > 0 ? (
+                renderRisksTable(activeRisks)
               ) : (
                 <div className="text-center p-8 text-muted-foreground">
                     <p>Nenhum risco ativo no momento.</p>
@@ -174,7 +158,7 @@ export default function RisksPage() {
             )}
         </CardContent>
       </Card>
-      <RiskVisualizationChart risks={risks} />
+      <RiskVisualizationChart risks={activeRisks} />
     </div>
   );
 }

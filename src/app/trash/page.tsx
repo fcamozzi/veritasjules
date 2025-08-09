@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -17,7 +16,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockRisks as initialRisks } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import type { Risk } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -39,25 +37,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useToast } from "@/hooks/use-toast";
+import { useRisks } from "@/contexts/risk-context";
 
-// In a real app, this data would come from a shared state or API
-// For this prototype, we'll just use a subset of the mock data
-const getMockTrash = () => {
-    return initialRisks.filter(risk => risk.id === 'R003' || risk.id === 'R004');
-}
-
-const getProbabilityColor = (level: number) => {
-  if (level >= 4) return "bg-orange-100 text-orange-800";
-  if (level >= 3) return "bg-yellow-100 text-yellow-800";
-  return "bg-green-100 text-green-800";
-};
-
-const getImpactColor = (level: number) => {
-  if (level >= 4) return "bg-red-100 text-red-800";
-  if (level >= 3) return "bg-orange-100 text-orange-800";
-  return "bg-yellow-100 text-yellow-800";
-};
 
 const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
   switch (level) {
@@ -75,43 +56,18 @@ const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
 };
 
 export default function TrashPage() {
-  const { toast } = useToast();
-  const [deletedRisks, setDeletedRisks] = useState<Risk[]>(getMockTrash());
-
-  const handleRestoreFromTrash = (riskId: string) => {
-    const riskToRestore = deletedRisks.find((r) => r.id === riskId);
-    if (riskToRestore) {
-      setDeletedRisks(deletedRisks.filter((r) => r.id !== riskId));
-      // In a real app, you would also update the risk's status in the database.
-      toast({
-        title: "Risco restaurado",
-        description: `O risco "${riskToRestore.name}" foi restaurado.`,
-      });
-    }
-  };
-
-  const handlePermanentlyDelete = (riskId: string) => {
-    const riskToDelete = deletedRisks.find(r => r.id === riskId);
-    if (riskToDelete) {
-        setDeletedRisks(deletedRisks.filter((r) => r.id !== riskId));
-        toast({
-            variant: "destructive",
-            title: "Risco excluído permanentemente",
-            description: `O risco "${riskToDelete.name}" foi removido para sempre.`,
-        });
-    }
-  };
+  const { trashedRisks, restoreFromTrash, deletePermanently } = useRisks();
 
   return (
     <Card>
         <CardHeader>
-            <CardTitle>Lixeira ({deletedRisks.length})</CardTitle>
+            <CardTitle>Lixeira ({trashedRisks.length})</CardTitle>
             <CardDescription>
             Riscos excluídos que podem ser restaurados ou removidos permanentemente.
             </CardDescription>
         </CardHeader>
         <CardContent>
-             {deletedRisks.length > 0 ? (
+             {trashedRisks.length > 0 ? (
                  <Table>
                     <TableHeader>
                         <TableRow>
@@ -124,7 +80,7 @@ export default function TrashPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {deletedRisks.map((risk) => (
+                        {trashedRisks.map((risk) => (
                         <TableRow key={risk.id}>
                             <TableCell>
                             <Badge className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md hover:bg-yellow-300">
@@ -144,7 +100,7 @@ export default function TrashPage() {
                                 <div className="flex gap-2 justify-end">
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                    <Button variant="ghost" size="icon" onClick={() => handleRestoreFromTrash(risk.id)}>
+                                    <Button variant="ghost" size="icon" onClick={() => restoreFromTrash(risk.id)}>
                                         <Undo className="h-4 w-4" />
                                     </Button>
                                     </TooltipTrigger>
@@ -176,7 +132,7 @@ export default function TrashPage() {
                                     <AlertDialogFooter>
                                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                         <AlertDialogAction
-                                        onClick={() => handlePermanentlyDelete(risk.id)}
+                                        onClick={() => deletePermanently(risk.id)}
                                         className="bg-destructive hover:bg-destructive/90"
                                         >
                                         Sim, excluir permanentemente
