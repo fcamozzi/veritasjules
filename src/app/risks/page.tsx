@@ -109,6 +109,8 @@ export default function RisksPage() {
                     <TableHead>Impacto</TableHead>
                     <TableHead>Nível</TableHead>
                     <TableHead>Responsáveis</TableHead>
+                    <TableHead>Planos de Ação</TableHead>
+                    <TableHead>Planos de Contingência</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -138,6 +140,8 @@ export default function RisksPage() {
                         </Badge>
                       </TableCell>
                       <TableCell>{risk.responsibles.join(', ')}</TableCell>
+                       <TableCell>{risk.actionPlans.join(', ')}</TableCell>
+                       <TableCell>{risk.contingencyPlans.join(', ')}</TableCell>
                       <TableCell className="text-right">
                         <TooltipProvider>
                             <div className="flex gap-2 justify-end">
