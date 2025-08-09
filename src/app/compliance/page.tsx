@@ -66,7 +66,7 @@ export default function CompliancePillarsPage() {
         </CardContent>
       </Card>
       
-      <Card className="border-primary/50 bg-primary/5">
+      <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Landmark />
@@ -77,6 +77,7 @@ export default function CompliancePillarsPage() {
           <ul className="space-y-3">
             {[
               "Proteção da Reputação e da Marca.",
+              "Redução de multas em caso de violações (conforme a Lei Anticorrupção brasileira).",
               "Aumento da Vantagem Competitiva e Sustentabilidade do Negócio.",
               "Prevenção de Perdas Financeiras e Sanções Legais.",
               "Melhora da Eficiência Operacional e Tomada de Decisão.",
