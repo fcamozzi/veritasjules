@@ -11,6 +11,7 @@ import {
   LogOut,
   SearchX,
   Settings,
+  Trash2,
   User,
 } from "lucide-react";
 
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },
   { href: "/resources", icon: Library, label: "Base de Conhecimento" },
   { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
+  { href: "/trash", icon: Trash2, label: "Lixeira" },
 ];
 
 export function AppSidebar() {

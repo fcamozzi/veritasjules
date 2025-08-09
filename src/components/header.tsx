@@ -14,6 +14,7 @@ import {
   Library,
   Lightbulb,
   SearchX,
+  Trash2,
 } from "lucide-react";
 
 import {
@@ -44,6 +45,7 @@ const navItems = [
   { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },
   { href: "/resources", icon: Library, label: "Base de Conhecimento" },
   { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
+  { href: "/trash", icon: Trash2, label: "Lixeira" },
 ];
 
 function BreadcrumbNav() {

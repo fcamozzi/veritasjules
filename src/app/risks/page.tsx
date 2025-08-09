@@ -17,30 +17,19 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockRisks as initialRisks } from "@/lib/mock-data";
+import { mockRisks } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { RiskVisualizationChart } from "@/components/charts/risk-visualization-chart";
 import type { Risk } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2, Undo, AlertTriangle, FileUp } from "lucide-react";
+import { Pencil, Trash2, FileUp } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 
 const getProbabilityColor = (level: number) => {
@@ -72,46 +61,22 @@ const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
 
 export default function RisksPage() {
   const { toast } = useToast();
-  const [risks, setRisks] = useState<Risk[]>(initialRisks);
-  const [deletedRisks, setDeletedRisks] = useState<Risk[]>([]);
+  const [risks, setRisks] = useState<Risk[]>(mockRisks);
 
   const handleMoveToTrash = (riskId: string) => {
     const riskToMove = risks.find((r) => r.id === riskId);
     if (riskToMove) {
       setRisks(risks.filter((r) => r.id !== riskId));
-      setDeletedRisks([...deletedRisks, riskToMove]);
+      // In a real app, you'd likely also call an API to update the backend
+      // and move the risk to a "trash" state or collection.
       toast({
         title: "Risco movido para a lixeira",
-        description: `O risco "${riskToMove.name}" foi movido para a lixeira.`,
+        description: `O risco "${riskToMove.name}" foi movido.`,
       });
     }
   };
 
-  const handleRestoreFromTrash = (riskId: string) => {
-    const riskToRestore = deletedRisks.find((r) => r.id === riskId);
-    if (riskToRestore) {
-      setDeletedRisks(deletedRisks.filter((r) => r.id !== riskId));
-      setRisks([...risks, riskToRestore]);
-       toast({
-        title: "Risco restaurado",
-        description: `O risco "${riskToRestore.name}" foi restaurado.`,
-      });
-    }
-  };
-
-  const handlePermanentlyDelete = (riskId: string) => {
-    const riskToDelete = deletedRisks.find(r => r.id === riskId);
-    if (riskToDelete) {
-        setDeletedRisks(deletedRisks.filter((r) => r.id !== riskId));
-        toast({
-            variant: "destructive",
-            title: "Risco excluído permanentemente",
-            description: `O risco "${riskToDelete.name}" foi removido para sempre.`,
-        });
-    }
-  };
-
-  const renderRisksTable = (data: Risk[], isTrash = false) => (
+  const renderRisksTable = (data: Risk[]) => (
     <Table>
       <TableHeader>
         <TableRow>
@@ -157,52 +122,6 @@ export default function RisksPage() {
             </TableCell>
             <TableCell className="text-right">
               <TooltipProvider>
-                {isTrash ? (
-                   <div className="flex gap-2 justify-end">
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => handleRestoreFromTrash(risk.id)}>
-                          <Undo className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Restaurar</TooltipContent>
-                    </Tooltip>
-                    <AlertDialog>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                           <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            </AlertDialogTrigger>
-                        </TooltipTrigger>
-                         <TooltipContent>Excluir Permanentemente</TooltipContent>
-                      </Tooltip>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                           <AlertDialogTitle>
-                            <AlertTriangle className="inline-block h-5 w-5 mr-2 text-destructive" />
-                            Tem certeza absoluta?
-                          </AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Esta ação não pode ser desfeita. Isso excluirá permanentemente o risco
-                             <strong className="text-foreground"> {risk.name} </strong>
-                             e removerá seus dados de nossos servidores.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={() => handlePermanentlyDelete(risk.id)}
-                            className="bg-destructive hover:bg-destructive/90"
-                          >
-                            Sim, excluir permanentemente
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
-                ) : (
                   <div className="flex gap-2 justify-end">
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -221,7 +140,6 @@ export default function RisksPage() {
                       <TooltipContent>Mover para Lixeira</TooltipContent>
                     </Tooltip>
                   </div>
-                )}
               </TooltipProvider>
             </TableCell>
           </TableRow>
@@ -247,32 +165,13 @@ export default function RisksPage() {
             </Button>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="active">
-            <TabsList>
-              <TabsTrigger value="active">Riscos Ativos ({risks.length})</TabsTrigger>
-              <TabsTrigger value="trash">
-                <Trash2 className="mr-2 h-4 w-4" /> Lixeira ({deletedRisks.length})
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="active">
-              {risks.length > 0 ? (
+            {risks.length > 0 ? (
                 renderRisksTable(risks)
               ) : (
                 <div className="text-center p-8 text-muted-foreground">
                     <p>Nenhum risco ativo no momento.</p>
                 </div>
-              )}
-            </TabsContent>
-            <TabsContent value="trash">
-               {deletedRisks.length > 0 ? (
-                renderRisksTable(deletedRisks, true)
-              ) : (
-                <div className="text-center p-8 text-muted-foreground">
-                    <p>A lixeira está vazia.</p>
-                </div>
-              )}
-            </TabsContent>
-          </Tabs>
+            )}
         </CardContent>
       </Card>
       <RiskVisualizationChart risks={risks} />
