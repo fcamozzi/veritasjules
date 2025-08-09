@@ -71,9 +71,9 @@ export const mockActionPlans: ActionPlan[] = [
     { id: 'PA002', title: 'Refatorar Microsserviços', type: 'Ação', description: 'Iniciar projeto de refatoração da arquitetura legada.', priority: 'Alta', status: 'Existente', assignee: 'Time de Engenharia', dueDate: '2025-03-31' },
     { id: 'PA003', title: 'Revisar Política de Dados', type: 'Ação', description: 'Revisar e adaptar a política de privacidade de dados conforme novas diretrizes do GDPR.', priority: 'Média', status: 'Implantados', assignee: 'Legal Counsel', dueDate: '2024-07-15' },
     { id: 'PA004', title: 'Análise Competitiva', type: 'Ação', description: 'Realizar análise competitiva aprofundada.', priority: 'Crítica', status: 'Em Implantação', assignee: 'Diretoria', dueDate: '2024-08-30' },
-    { id: 'C001', title: 'Plano de Comunicação de Crise', type: 'Contingência', description: 'Ativar plano de comunicação para incidentes de segurança.', priority: 'Alta', status: 'Existente', assignee: 'Time de Comunicação', dueDate: 'N/A' },
-    { id: 'C002', title: 'Equipe Jurídica Externa', type: 'Contingência', description: 'Acionar equipe jurídica externa para avaliação de impacto regulatório.', priority: 'Média', status: 'Existente', assignee: 'Chief Legal Officer', dueDate: 'N/A' },
-    { id: 'C003', title: 'Diversificação de Produto', type: 'Contingência', description: 'Acelerar plano de diversificação de produto.', priority: 'Alta', status: 'Existente', assignee: 'CEO', dueDate: 'N/A' },
+    { id: 'C001', title: 'Plano de Comunicação de Crise', type: 'Contingência', description: 'Ativar plano de comunicação para incidentes de segurança.', priority: 'Alta', status: 'Existente', assignee: 'Time de Comunicação', dueDate: 'N/A', lastSimulationDate: '2024-03-10', nextSimulationDate: '2024-09-10' },
+    { id: 'C002', title: 'Equipe Jurídica Externa', type: 'Contingência', description: 'Acionar equipe jurídica externa para avaliação de impacto regulatório.', priority: 'Média', status: 'Existente', assignee: 'Chief Legal Officer', dueDate: 'N/A', lastSimulationDate: '2024-01-20', nextSimulationDate: '2025-01-20' },
+    { id: 'C003', title: 'Diversificação de Produto', type: 'Contingência', description: 'Acelerar plano de diversificação de produto.', priority: 'Alta', status: 'Existente', assignee: 'CEO', dueDate: 'N/A', lastSimulationDate: 'N/A', nextSimulationDate: '2024-12-01' },
 ];
 
 

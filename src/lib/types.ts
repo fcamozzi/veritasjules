@@ -59,6 +59,8 @@ export interface ActionPlan {
   status: 'Existente' | 'Em Implantação' | 'Implantados' | 'Sobrestados';
   assignee: string;
   dueDate: string;
+  lastSimulationDate?: string;
+  nextSimulationDate?: string;
 }
 
 export type Policy = {

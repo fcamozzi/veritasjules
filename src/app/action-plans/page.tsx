@@ -46,7 +46,7 @@ export default function ActionPlansPage() {
     const actionPlans = mockActionPlans.filter(p => p.type === 'Ação');
     const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência');
 
-    const renderTable = (data: typeof mockActionPlans) => (
+    const renderActionPlansTable = (data: typeof mockActionPlans) => (
         <Table>
             <TableHeader>
                 <TableRow>
@@ -76,6 +76,53 @@ export default function ActionPlansPage() {
                     </TableCell>
                     <TableCell>{item.assignee}</TableCell>
                     <TableCell>{item.dueDate}</TableCell>
+                    <TableCell>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                        </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                        <DropdownMenuItem>Editar</DropdownMenuItem>
+                        <DropdownMenuItem>Mover para Lixeira</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                    </TableCell>
+                </TableRow>
+                ))}
+            </TableBody>
+        </Table>
+    );
+
+    const renderContingencyPlansTable = (data: typeof mockActionPlans) => (
+        <Table>
+            <TableHeader>
+                <TableRow>
+                <TableHead className="w-[100px]">ID</TableHead>
+                <TableHead>Título</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Data da Última Simulação</TableHead>
+                <TableHead>Previsão Próxima Simulação</TableHead>
+                <TableHead>
+                    <span className="sr-only">Ações</span>
+                </TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {data.map((item) => (
+                <TableRow key={item.id}>
+                    <TableCell className="font-medium">
+                        <Badge variant="outline">{item.id}</Badge>
+                    </TableCell>
+                    <TableCell>{item.title}</TableCell>
+                     <TableCell>
+                        <Badge variant={getStatusVariant(item.status)}>{item.status}</Badge>
+                    </TableCell>
+                    <TableCell>{item.lastSimulationDate || 'N/A'}</TableCell>
+                    <TableCell>{item.nextSimulationDate || 'N/A'}</TableCell>
                     <TableCell>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -130,10 +177,10 @@ export default function ActionPlansPage() {
                 <TabsTrigger value="contingencies">Planos de Contingência ({contingencyPlans.length})</TabsTrigger>
             </TabsList>
             <TabsContent value="actions">
-                {renderTable(actionPlans)}
+                {renderActionPlansTable(actionPlans)}
             </TabsContent>
             <TabsContent value="contingencies">
-                {renderTable(contingencyPlans)}
+                {renderContingencyPlansTable(contingencyPlans)}
             </TabsContent>
         </Tabs>
       </CardContent>
