@@ -17,6 +17,7 @@ import {
   Siren,
   Trash2,
   ClipboardCheck,
+  Landmark,
 } from "lucide-react";
 
 import {
@@ -42,6 +43,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/compliance", icon: Landmark, label: "Compliance e seus Pilares" },
   { href: "/risks", icon: GanttChartSquare, label: "Gestão de Riscos" },
   { href: "/risks/analysis", icon: SearchX, label: "Análise de Inconsistências" },
   { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },

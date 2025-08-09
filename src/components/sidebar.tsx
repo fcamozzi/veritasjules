@@ -15,6 +15,7 @@ import {
   Trash2,
   User,
   ClipboardCheck,
+  Landmark,
 } from "lucide-react";
 
 import {
@@ -29,6 +30,7 @@ import { Button } from "./ui/button";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/compliance", icon: Landmark, label: "Compliance e seus Pilares" },
   { href: "/risks", icon: GanttChartSquare, label: "Gestão de Riscos" },
   { href: "/risks/analysis", icon: SearchX, label: "Análise de Inconsistências" },
   { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },
