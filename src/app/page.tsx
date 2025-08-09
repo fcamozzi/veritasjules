@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 
 export default function Home() {
-  redirect('/dashboard');
+  // For now, redirect to login. Later we can check auth status.
+  redirect('/login');
 }
