@@ -276,17 +276,7 @@ export default function RisksPage() {
           </Tabs>
         </CardContent>
       </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Visualização de Riscos - Gráfico de Barras</CardTitle>
-          <CardDescription>
-            Visualização gráfica dos riscos identificados.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <RiskVisualizationChart risks={risks} />
-        </CardContent>
-      </Card>
+      <RiskVisualizationChart risks={risks} />
     </div>
   );
 }
