@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/table";
 import { mockRisks } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+import { RiskVisualizationChart } from "@/components/charts/risk-visualization-chart";
 
 const getProbabilityColor = (level: number) => {
   if (level >= 4) return "bg-orange-100 text-orange-800";
@@ -44,61 +45,74 @@ const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO") => {
 
 export default function RisksPage() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Gestão de Riscos</CardTitle>
-        <CardDescription>
-          Matriz de riscos para identificação, análise e tratamento de ameaças.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[100px]">ID</TableHead>
-              <TableHead>Nome do Risco</TableHead>
-              <TableHead>Categoria</TableHead>
-              <TableHead>Probabilidade</TableHead>
-              <TableHead>Impacto</TableHead>
-              <TableHead>Nível</TableHead>
-              <TableHead>Responsável</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {mockRisks.map((risk) => (
-              <TableRow key={risk.id}>
-                <TableCell>
-                  <span className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md">
-                    {risk.id}
-                  </span>
-                </TableCell>
-                <TableCell className="font-medium">{risk.name}</TableCell>
-                <TableCell>{risk.category}</TableCell>
-                <TableCell>
-                  <Badge variant="outline" className={cn("border", getProbabilityColor(risk.probability.level))}>
-                    {risk.probability.label}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <Badge variant="outline" className={cn("border", getImpactColor(risk.impact.level))}>
-                    {risk.impact.label}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <Badge className={cn("text-xs", getLevelColor(risk.level))}>
-                    {risk.level}
-                  </Badge>
-                </TableCell>
-                <TableCell>{risk.responsible}</TableCell>
-                <TableCell>
-                  <Badge variant="secondary">{risk.status}</Badge>
-                </TableCell>
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Visualização de Riscos - Gráfico de Barras</CardTitle>
+          <CardDescription>
+            Visualização gráfica dos riscos identificados.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RiskVisualizationChart risks={mockRisks} />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Riscos Identificados ({mockRisks.length})</CardTitle>
+          <CardDescription>
+            Matriz de riscos para identificação, análise e tratamento de ameaças.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[100px]">ID</TableHead>
+                <TableHead>Nome do Risco</TableHead>
+                <TableHead>Categoria</TableHead>
+                <TableHead>Probabilidade</TableHead>
+                <TableHead>Impacto</TableHead>
+                <TableHead>Nível</TableHead>
+                <TableHead>Responsável</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+            </TableHeader>
+            <TableBody>
+              {mockRisks.map((risk) => (
+                <TableRow key={risk.id}>
+                  <TableCell>
+                    <span className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md">
+                      {risk.id}
+                    </span>
+                  </TableCell>
+                  <TableCell className="font-medium">{risk.name}</TableCell>
+                  <TableCell>{risk.category}</TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className={cn("border", getProbabilityColor(risk.probability.level))}>
+                      {risk.probability.label}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="outline" className={cn("border", getImpactColor(risk.impact.level))}>
+                      {risk.impact.label}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge className={cn("text-xs", getLevelColor(risk.level))}>
+                      {risk.level}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>{risk.responsible}</TableCell>
+                  <TableCell>
+                    <Badge variant="secondary">{risk.status}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
