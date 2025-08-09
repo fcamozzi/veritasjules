@@ -42,7 +42,7 @@ import { useRisks } from "@/contexts/risk-context";
 const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
   switch (level) {
     case "EXTREMO":
-      return "bg-red-700 text-white";
+      return "bg-red-800 text-white";
     case "ALTO":
       return "bg-red-500 text-white";
     case "MÉDIO":

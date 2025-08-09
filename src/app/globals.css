@@ -28,7 +28,7 @@
     --chart-2: 45 95% 55%;  /* Yellow */
     --chart-3: 0 85% 60%;   /* Red */
     --chart-4: 260 50% 50%; /* Indigo */
-    --chart-5: 0 90% 45%;   /* Dark Red for Extreme */
+    --chart-5: 0 95% 50%;   /* Darker, more vibrant Red for Extreme */
   }
 
   .dark {
@@ -55,7 +55,7 @@
     --chart-2: 45 95% 65%;  /* Yellow */
     --chart-3: 0 85% 70%;   /* Red */
     --chart-4: 260 50% 60%; /* Indigo */
-    --chart-5: 0 90% 55%;   /* Dark Red for Extreme */
+    --chart-5: 0 95% 60%;   /* Darker, more vibrant Red for Extreme */
   }
 }
 

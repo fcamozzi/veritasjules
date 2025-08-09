@@ -1,5 +1,6 @@
 "use client";
 
+import React from 'react';
 import {
   Tooltip,
   TooltipContent,
@@ -19,10 +20,14 @@ export function TermTooltip({ term, explanation, children }: TermTooltipProps) {
     <TooltipProvider delayDuration={100}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="underline decoration-dotted decoration-muted-foreground/50 cursor-help flex items-center gap-1">
-            {children}
-            <HelpCircle className="h-4 w-4 text-muted-foreground/80" />
-          </span>
+          {React.Children.count(children) === 1 && React.isValidElement(children) ? (
+             React.cloneElement(children as React.ReactElement, { className: `${children.props.className} underline decoration-dotted decoration-muted-foreground/50 cursor-help` })
+          ) : (
+             <span className="underline decoration-dotted decoration-muted-foreground/50 cursor-help flex items-center gap-1">
+                {children}
+                <HelpCircle className="h-4 w-4 text-muted-foreground/80" />
+             </span>
+          )}
         </TooltipTrigger>
         <TooltipContent className="max-w-xs text-center" side="top">
           <p className="font-bold">{term}</p>
