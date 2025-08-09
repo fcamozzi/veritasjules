@@ -98,7 +98,7 @@ export default function RisksPage() {
               <TableBody>
                 {mockRisks.map((risk) => (
                   <TableRow key={risk.id}>
-                    <TableCell className="font-medium text-muted-foreground">{risk.id}</TableCell>
+                    <TableCell className="font-medium bg-yellow-200 text-black text-center">{risk.id}</TableCell>
                     <TableCell className="font-medium">{risk.name}</TableCell>
                     <TableCell>
                       <Badge variant="secondary" className="bg-gray-700 text-white">{risk.category}</Badge>
