@@ -38,7 +38,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -131,9 +130,9 @@ export default function RisksPage() {
         {data.map((risk) => (
           <TableRow key={risk.id}>
             <TableCell>
-              <span className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md">
+              <Badge className="bg-yellow-200 text-black font-medium py-1 px-2 rounded-md hover:bg-yellow-300">
                 {risk.id}
-              </span>
+              </Badge>
             </TableCell>
             <TableCell className="font-medium">{risk.name}</TableCell>
             <TableCell>{risk.category}</TableCell>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Lightbulb, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +15,35 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { TermTooltip } from "@/components/term-tooltip";
+
+// Helper function to parse the AI response
+const parseSuggestions = (suggestions: string[]) => {
+  const regex = /<Termo>(.*?)<\/Termo><Explicação>(.*?)<\/Explicação>/g;
+  
+  return suggestions.map(suggestion => {
+    const parts = [];
+    let lastIndex = 0;
+    let match;
+
+    while ((match = regex.exec(suggestion)) !== null) {
+      // Add text before the match
+      if (match.index > lastIndex) {
+        parts.push({ type: 'text', content: suggestion.substring(lastIndex, match.index) });
+      }
+      // Add the tooltip component
+      parts.push({ type: 'tooltip', term: match[1], explanation: match[2] });
+      lastIndex = regex.lastIndex;
+    }
+
+    // Add any remaining text after the last match
+    if (lastIndex < suggestion.length) {
+      parts.push({ type: 'text', content: suggestion.substring(lastIndex) });
+    }
+
+    return parts;
+  });
+};
+
 
 export default function SuggestionsPage() {
   const [loading, setLoading] = useState(false);
@@ -48,6 +77,11 @@ export default function SuggestionsPage() {
     }
   };
 
+  const parsedSuggestions = useMemo(() => {
+    if (!suggestions) return null;
+    return parseSuggestions(suggestions);
+  }, [suggestions]);
+
   return (
     <div className="flex justify-center items-start pt-8">
         <Card className="w-full max-w-3xl">
@@ -75,26 +109,28 @@ export default function SuggestionsPage() {
                 <p className="text-sm text-muted-foreground">Isso pode levar alguns instantes.</p>
               </div>
             )}
-            {suggestions && (
+            {parsedSuggestions && (
               <div>
                 <h3 className="text-lg font-semibold mb-2">Sugestões de Políticas</h3>
                  <Accordion type="single" collapsible className="w-full">
-                    {suggestions.map((suggestion, index) => (
+                    {parsedSuggestions.map((suggestionParts, index) => (
                         <AccordionItem value={`item-${index}`} key={index}>
                             <AccordionTrigger>
                                 <span className="text-left">{`Sugestão ${index + 1}`}</span>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div
-                                dangerouslySetInnerHTML={{
-                                    __html: suggestion.replace(/<Termo>(.*?)<\/Termo><Explicação>(.*?)<\/Explicação>/g, 
-                                    (match, term, explanation) => {
-                                        // This is a hacky way to re-hydrate a component from a string.
-                                        // In a real app, you'd want the AI to return structured data.
-                                        return `<span class="inline-flex items-center gap-1 underline decoration-dotted decoration-muted-foreground/50 cursor-help">${term} <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-help-circle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span>`
-                                    })
-                                }}
-                                />
+                              <p>
+                                {suggestionParts.map((part, partIndex) => {
+                                  if (part.type === 'tooltip') {
+                                    return (
+                                      <TermTooltip key={partIndex} term={part.term} explanation={part.explanation}>
+                                        {part.term}
+                                      </TermTooltip>
+                                    );
+                                  }
+                                  return <span key={partIndex}>{part.content}</span>;
+                                })}
+                              </p>
                             </AccordionContent>
                         </AccordionItem>
                     ))}
