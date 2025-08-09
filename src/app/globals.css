@@ -24,11 +24,11 @@
     --input: 220 13% 89%;
     --ring: 225 73% 39%;
     --radius: 0.5rem;
-    --chart-1: 225 73% 39%;
-    --chart-2: 291 64% 42%;
-    --chart-3: 20 95% 55%;
-    --chart-4: 140 50% 45%;
-    --chart-5: 340 80% 55%;
+    --chart-1: 120 50% 45%; /* Green */
+    --chart-2: 45 95% 55%;  /* Yellow */
+    --chart-3: 0 85% 60%;   /* Red */
+    --chart-4: 260 50% 50%; /* Indigo */
+    --chart-5: 0 90% 45%;   /* Dark Red for Extreme */
   }
 
   .dark {
@@ -51,11 +51,11 @@
     --border: 220 13% 18%;
     --input: 220 13% 18%;
     --ring: 225 73% 49%;
-    --chart-1: 225 73% 49%;
-    --chart-2: 291 64% 52%;
-    --chart-3: 20 95% 65%;
-    --chart-4: 140 50% 55%;
-    --chart-5: 340 80% 65%;
+    --chart-1: 120 50% 55%; /* Green */
+    --chart-2: 45 95% 65%;  /* Yellow */
+    --chart-3: 0 85% 70%;   /* Red */
+    --chart-4: 260 50% 60%; /* Indigo */
+    --chart-5: 0 90% 55%;   /* Dark Red for Extreme */
   }
 }
 

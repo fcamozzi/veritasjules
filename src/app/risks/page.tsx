@@ -30,12 +30,14 @@ const getImpactColor = (level: number) => {
   return "bg-yellow-100 text-yellow-800";
 };
 
-const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO") => {
+const getLevelColor = (level: "BAIXO" | "MÉDIO" | "ALTO" | "EXTREMO") => {
   switch (level) {
+    case "EXTREMO":
+      return "bg-red-700 text-white";
     case "ALTO":
       return "bg-red-500 text-white";
     case "MÉDIO":
-      return "bg-yellow-500 text-white";
+      return "bg-yellow-500 text-black";
     case "BAIXO":
       return "bg-green-500 text-white";
     default:

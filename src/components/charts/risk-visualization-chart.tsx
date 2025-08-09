@@ -1,19 +1,7 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, Cell } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Cell } from "recharts"
 import type { Risk } from "@/lib/types";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  ChartContainer,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
 
 interface RiskVisualizationChartProps {
   risks: Risk[];
@@ -23,15 +11,16 @@ const levelToValue = {
   'BAIXO': 1,
   'MÉDIO': 2,
   'ALTO': 3,
-  'EXTREMO': 4, // Assuming EXTREMO might exist
+  'EXTREMO': 4,
 };
 
 const valueToLabel = ["", "Baixo", "Médio", "Alto", "Extremo"];
 
 const levelToColor = {
-    'BAIXO': 'hsl(var(--chart-4))', // green
-    'MÉDIO': 'hsl(var(--chart-3))', // yellow/orange
-    'ALTO': 'hsl(var(--chart-5))', // red
+    'BAIXO': 'hsl(var(--chart-1))',
+    'MÉDIO': 'hsl(var(--chart-2))',
+    'ALTO': 'hsl(var(--chart-3))',
+    'EXTREMO': 'hsl(var(--chart-5))',
 };
 
 export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
@@ -50,16 +39,18 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
     BAIXO: { color: levelToColor['BAIXO'], label: "Baixo" },
     MÉDIO: { color: levelToColor['MÉDIO'], label: "Médio" },
     ALTO: { color: levelToColor['ALTO'], label: "Alto" },
+    EXTREMO: { color: levelToColor['EXTREMO'], label: "Extremo" },
   };
   
   const legendPayload = [
     { value: 'Baixo', type: 'square', id: 'ID01', color: levelToColor['BAIXO'] },
     { value: 'Médio', type: 'square', id: 'ID02', color: levelToColor['MÉDIO'] },
     { value: 'Alto', type: 'square', id: 'ID03', color: levelToColor['ALTO'] },
+    { value: 'Extremo', type: 'square', id: 'ID04', color: levelToColor['EXTREMO'] },
   ];
 
   return (
-    <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+    <div className="h-[350px] w-full">
       <BarChart 
         accessibilityLayer 
         data={chartData}
@@ -113,6 +104,6 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
             ))}
         </Bar>
       </BarChart>
-    </ChartContainer>
+    </div>
   )
 }

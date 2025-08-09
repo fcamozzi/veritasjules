@@ -1,13 +1,20 @@
 import type { Risk, Policy, Resource } from './types';
 
-export const mockRisks: Risk[] = [
+const calculateRiskLevel = (probability: number, impact: number): 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO' => {
+  const score = probability * impact;
+  if (score >= 16) return 'EXTREMO';
+  if (score >= 10) return 'ALTO';
+  if (score >= 5) return 'MÉDIO';
+  return 'BAIXO';
+};
+
+const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R001',
     name: 'Vulnerabilidade crítica de cibersegurança na plataforma',
     category: 'Médico',
     probability: { level: 2, label: 'Improvável' },
     impact: { level: 2, label: 'Menor' },
-    level: 'BAIXO',
     responsible: 'CTO',
     status: 'Em Mitigação',
   },
@@ -17,7 +24,6 @@ export const mockRisks: Risk[] = [
     category: 'Tecnológico',
     probability: { level: 4, label: 'Provável' },
     impact: { level: 4, label: 'Maior' },
-    level: 'ALTO',
     responsible: 'Arquiteto Principal',
     status: 'Monitoramento',
   },
@@ -27,7 +33,6 @@ export const mockRisks: Risk[] = [
     category: 'Tecnológico',
     probability: { level: 2, label: 'Improvável' },
     impact: { level: 4, label: 'Maior' },
-    level: 'MÉDIO',
     responsible: 'DevOps Lead',
     status: 'Mitigado',
   },
@@ -37,7 +42,6 @@ export const mockRisks: Risk[] = [
     category: 'Regulatório',
     probability: { level: 2, label: 'Improvável' },
     impact: { level: 5, label: 'Catastrófico' },
-    level: 'ALTO',
     responsible: 'Compliance Officer',
     status: 'Mitigado',
   },
@@ -47,7 +51,6 @@ export const mockRisks: Risk[] = [
     category: 'Regulatório',
     probability: { level: 3, label: 'Possível' },
     impact: { level: 4, label: 'Maior' },
-    level: 'ALTO',
     responsible: 'Legal Counsel',
     status: 'Em Mitigação',
   },
@@ -57,21 +60,24 @@ export const mockRisks: Risk[] = [
     category: 'Regulatório',
     probability: { level: 4, label: 'Provável' },
     impact: { level: 3, label: 'Moderado' },
-    level: 'ALTO',
     responsible: 'Chief Legal Officer',
     status: 'Identificado',
   },
-    {
+  {
     id: 'R007',
     name: 'Entrada de Microsoft/Google no mercado de compliance',
     category: 'Mercado',
     probability: { level: 3, label: 'Possível' },
     impact: { level: 5, label: 'Catastrófico' },
-    level: 'ALTO',
     responsible: 'CEO',
     status: 'Monitoramento',
   },
 ];
+
+export const mockRisks: Risk[] = risksData.map(risk => ({
+  ...risk,
+  level: calculateRiskLevel(risk.probability.level, risk.impact.level),
+}));
 
 
 export const mockPolicies: Policy[] = [

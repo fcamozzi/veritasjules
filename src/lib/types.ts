@@ -33,7 +33,7 @@ export type Risk = {
     level: number;
     label: string;
   };
-  level: 'BAIXO' | 'MÉDIO' | 'ALTO';
+  level: 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO';
   responsible: string;
   status: 'Em Mitigação' | 'Monitoramento' | 'Mitigado' | 'Identificado';
 };
