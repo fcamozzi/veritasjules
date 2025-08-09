@@ -1,3 +1,4 @@
+
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getAnalytics } from 'firebase/analytics';
@@ -17,8 +18,12 @@ const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
 // Initialize Analytics if running in the browser
-if (typeof window !== 'undefined') {
-  getAnalytics(app);
+if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
+  try {
+    getAnalytics(app);
+  } catch (error) {
+    console.warn("Could not initialize Firebase Analytics", error);
+  }
 }
 
 export { app, auth };

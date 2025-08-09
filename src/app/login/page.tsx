@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ShieldCheck } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -20,14 +20,22 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!email || !password) {
+        toast({
+            variant: "destructive",
+            title: "Campos obrigatórios",
+            description: "Por favor, preencha o e-mail e a senha.",
+        });
+        return;
+    }
     setLoading(true);
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      toast({
-        title: 'Login bem-sucedido!',
-        description: 'Bem-vindo ao VERITAS.',
-      });
+      // toast({
+      //   title: 'Login bem-sucedido!',
+      //   description: 'Bem-vindo ao VERITAS.',
+      // });
       router.push('/dashboard');
     } catch (error: any) {
       console.error('Erro no login:', error.code, error.message);
@@ -56,12 +64,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="w-full max-w-sm">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-blue-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4">
+        <div className="text-center mb-8 absolute top-10">
+            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center gap-3">
+                <ShieldCheck className="h-12 w-12" />
+                VERITAS
+            </h1>
+        </div>
+      <Card className="w-full max-w-sm shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl">Login</CardTitle>
+          <CardTitle className="text-2xl">Acesse sua Conta</CardTitle>
           <CardDescription>
-            Acesse sua conta para gerenciar a conformidade.
+            Insira suas credenciais para gerenciar a conformidade.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -71,10 +85,11 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="m@exemplo.com"
+                placeholder="admin@veritas.com"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                className="rounded-lg"
               />
             </div>
             <div className="grid gap-2">
@@ -82,12 +97,14 @@ export default function LoginPage() {
               <Input 
                 id="password" 
                 type="password" 
-                required 
+                required
+                placeholder="********"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                className="rounded-lg"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full mt-2 rounded-lg" disabled={loading}>
               {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Entrar'}
             </Button>
           </form>
