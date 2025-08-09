@@ -17,7 +17,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import type { Risk } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Trash2, Undo, AlertTriangle } from "lucide-react";
 import {
