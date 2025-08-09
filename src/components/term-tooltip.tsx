@@ -21,9 +21,9 @@ export function TermTooltip({ term, explanation, children }: TermTooltipProps) {
       <Tooltip>
         <TooltipTrigger asChild>
           {React.Children.count(children) === 1 && React.isValidElement(children) ? (
-             React.cloneElement(children as React.ReactElement, { className: `${children.props.className} underline decoration-dotted decoration-muted-foreground/50 cursor-help` })
+             React.cloneElement(children as React.ReactElement, { className: `${children.props.className} text-primary cursor-help` })
           ) : (
-             <span className="underline decoration-dotted decoration-muted-foreground/50 cursor-help flex items-center gap-1">
+             <span className="text-primary cursor-help flex items-center gap-1">
                 {children}
                 <HelpCircle className="h-4 w-4 text-muted-foreground/80" />
              </span>
