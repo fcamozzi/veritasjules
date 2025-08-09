@@ -41,80 +41,72 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
     { value: 'Extremo', type: 'square', id: 'ID04', color: levelToColor['EXTREMO'] },
   ];
 
-  const barWidth = 60;
-  const minChartWidth = chartData.length * barWidth;
-
-
   return (
     <Card>
         <CardHeader>
           <CardTitle>Visualização de Riscos - Gráfico de Colunas</CardTitle>
           <CardDescription>
-            Cada coluna representa um risco da tabela, com a altura e cor indicando seu nível. Role para os lados se houver muitos riscos.
+            Cada coluna representa um risco da tabela, com a altura e cor indicando seu nível.
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="w-full overflow-x-auto">
-                <ResponsiveContainer width={Math.max(minChartWidth, 300)} height={350}>
-                  <BarChart 
-                    accessibilityLayer 
-                    data={chartData}
-                    margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
-                  >
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                    <XAxis
-                      dataKey="id"
-                      tickLine={false}
-                      axisLine={false}
-                      tickMargin={8}
-                      padding={{ left: 20, right: 20 }}
-                      interval={0}
-                    />
-                    <YAxis
-                      dataKey="levelValue"
-                      type="number"
-                      domain={[0, 4]}
-                      ticks={[1, 2, 3, 4]}
-                      tickFormatter={(value) => valueToLabel[value]}
-                      tickLine={false}
-                      axisLine={false}
-                      width={80}
-                    />
-                    <Tooltip
-                      cursor={{ fill: 'hsl(var(--muted))' }}
-                      content={({ active, payload }) => {
-                        if (active && payload && payload.length) {
-                          return (
-                            <div className="p-2 bg-background border rounded-md shadow-md">
-                               <p className="font-bold">{`${payload[0].payload.id}: ${payload[0].payload.name}`}</p>
-                               <p className="text-sm" style={{color: payload[0].payload.color}}>
-                                Nível: 
-                                <span className="font-bold"> {payload[0].payload.level}</span>
-                               </p>
-                            </div>
-                          );
-                        }
-                        return null;
-                      }}
-                    />
-                    <Legend content={
-                        <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                            {legendPayload.map((entry) => (
-                                <div key={entry.id} className="flex items-center gap-2">
-                                    <div className="w-3 h-3" style={{ backgroundColor: entry.color }}></div>
-                                    <span>{entry.value}</span>
-                                </div>
-                            ))}
+            <ResponsiveContainer width="100%" height={350}>
+              <BarChart 
+                accessibilityLayer 
+                data={chartData}
+                margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="id"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                />
+                <YAxis
+                  dataKey="levelValue"
+                  type="number"
+                  domain={[0, 4]}
+                  ticks={[1, 2, 3, 4]}
+                  tickFormatter={(value) => valueToLabel[value]}
+                  tickLine={false}
+                  axisLine={false}
+                  width={80}
+                />
+                <Tooltip
+                  cursor={{ fill: 'hsl(var(--muted))' }}
+                  content={({ active, payload }) => {
+                    if (active && payload && payload.length) {
+                      return (
+                        <div className="p-2 bg-background border rounded-md shadow-md">
+                           <p className="font-bold">{`${payload[0].payload.id}: ${payload[0].payload.name}`}</p>
+                           <p className="text-sm" style={{color: payload[0].payload.color}}>
+                            Nível: 
+                            <span className="font-bold"> {payload[0].payload.level}</span>
+                           </p>
                         </div>
-                    } />
-                    <Bar dataKey="levelValue" radius={[4, 4, 0, 0]}>
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
+                      );
+                    }
+                    return null;
+                  }}
+                />
+                <Legend content={
+                    <div className="flex justify-center items-center gap-4 mt-4 text-sm">
+                        {legendPayload.map((entry) => (
+                            <div key={entry.id} className="flex items-center gap-2">
+                                <div className="w-3 h-3" style={{ backgroundColor: entry.color }}></div>
+                                <span>{entry.value}</span>
+                            </div>
                         ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-            </div>
+                    </div>
+                } />
+                <Bar dataKey="levelValue" radius={[4, 4, 0, 0]}>
+                    {chartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
         </CardContent>
       </Card>
   )
