@@ -116,7 +116,7 @@ export default function ActionPlansPage() {
                 {data.map((item) => (
                 <TableRow key={item.id}>
                     <TableCell className="font-medium">
-                        <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">{item.id}</Badge>
+                        <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">{item.id}</Badge>
                     </TableCell>
                     <TableCell>{item.title}</TableCell>
                      <TableCell>
