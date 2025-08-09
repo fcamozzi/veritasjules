@@ -41,6 +41,17 @@ const getLevelBadgeVariant = (level: 'BAIXO' | 'MÉDIO' | 'ALTO') => {
   }
 };
 
+const getPILevelBadgeVariant = (level: number) => {
+  switch (level) {
+    case 1: return 'bg-blue-100 text-blue-800';
+    case 2: return 'bg-green-100 text-green-800';
+    case 3: return 'bg-yellow-100 text-yellow-800';
+    case 4: return 'bg-orange-100 text-orange-800';
+    case 5: return 'bg-red-100 text-red-800';
+    default: return 'bg-gray-100 text-gray-800';
+  }
+};
+
 export default function RisksPage() {
   return (
     <Tabs defaultValue="all">
@@ -94,13 +105,13 @@ export default function RisksPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-700 text-xs font-bold text-white">{risk.probability.level}</span>
+                          <span className={cn("flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold", getPILevelBadgeVariant(risk.probability.level))}>{risk.probability.level}</span>
                           <span>{risk.probability.label}</span>
                       </div>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-700 text-xs font-bold text-white">{risk.impact.level}</span>
+                          <span className={cn("flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold", getPILevelBadgeVariant(risk.impact.level))}>{risk.impact.level}</span>
                           <span>{risk.impact.label}</span>
                       </div>
                     </TableCell>
