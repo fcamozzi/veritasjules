@@ -56,7 +56,7 @@ export interface ActionPlan {
   type: 'Ação' | 'Contingência';
   description: string;
   priority: 'Baixa' | 'Média' | 'Alta' | 'Crítica';
-  status: 'Planejado' | 'Em Andamento' | 'Concluído' | 'Cancelado';
+  status: 'Existente' | 'Em Implantação' | 'Implantados' | 'Sobrestados';
   assignee: string;
   dueDate: string;
 }

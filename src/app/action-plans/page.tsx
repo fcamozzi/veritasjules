@@ -32,6 +32,16 @@ const getPriorityVariant = (priority: ActionPlan['priority']) => {
     }
 };
 
+const getStatusVariant = (status: ActionPlan['status']) => {
+    switch (status) {
+        case 'Implantados': return 'default';
+        case 'Em Implantação': return 'secondary';
+        case 'Existente': return 'outline';
+        case 'Sobrestados': return 'destructive';
+        default: return 'outline';
+    }
+};
+
 export default function ActionPlansPage() {
     const actionPlans = mockActionPlans.filter(p => p.type === 'Ação');
     const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência');
@@ -62,7 +72,7 @@ export default function ActionPlansPage() {
                         <Badge variant={getPriorityVariant(item.priority)}>{item.priority}</Badge>
                     </TableCell>
                     <TableCell>
-                        <Badge variant="secondary">{item.status}</Badge>
+                        <Badge variant={getStatusVariant(item.status)}>{item.status}</Badge>
                     </TableCell>
                     <TableCell>{item.assignee}</TableCell>
                     <TableCell>{item.dueDate}</TableCell>
