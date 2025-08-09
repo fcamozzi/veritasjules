@@ -72,9 +72,9 @@ export default function TrashPage() {
                         <TableRow>
                         <TableHead className="w-[100px]">ID</TableHead>
                         <TableHead>Nome do Risco</TableHead>
-                        <TableHead>Categoria</TableHead>
+                        <TableHead>Categorias</TableHead>
                         <TableHead>Nível</TableHead>
-                        <TableHead>Responsável</TableHead>
+                        <TableHead>Responsáveis</TableHead>
                         <TableHead className="text-right">Ações</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -87,13 +87,13 @@ export default function TrashPage() {
                             </Badge>
                             </TableCell>
                             <TableCell className="font-medium">{risk.name}</TableCell>
-                            <TableCell>{risk.category}</TableCell>
+                            <TableCell>{risk.categories.join(', ')}</TableCell>
                              <TableCell>
                                 <Badge className={cn("text-xs", getLevelColor(risk.level))}>
                                     {risk.level}
                                 </Badge>
                             </TableCell>
-                            <TableCell>{risk.responsible}</TableCell>
+                            <TableCell>{risk.responsibles.join(', ')}</TableCell>
                             <TableCell className="text-right">
                             <TooltipProvider>
                                 <div className="flex gap-2 justify-end">

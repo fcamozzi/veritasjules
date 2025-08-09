@@ -1,4 +1,4 @@
-import type { Risk, Policy, Resource } from './types';
+import type { Risk, Policy, Resource, ActionPlan } from './types';
 
 const calculateRiskLevel = (probability: number, impact: number): 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO' => {
   const score = probability * impact;
@@ -12,47 +12,52 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R001',
     name: 'Vulnerabilidade crítica de cibersegurança na plataforma',
-    category: 'Médico',
+    categories: ['Tecnológico', 'Segurança'],
     probability: { level: 2, label: 'Improvável' },
     impact: { level: 2, label: 'Menor' },
-    responsible: 'CTO',
-    status: 'Em Mitigação',
+    responsibles: ['CTO'],
+    actionPlans: ['PA001'],
+    contingencyPlans: ['C001'],
   },
   {
     id: 'R002',
     name: 'Obsolescência da arquitetura de microserviços atual',
-    category: 'Tecnológico',
+    categories: ['Tecnológico'],
     probability: { level: 4, label: 'Provável' },
     impact: { level: 4, label: 'Maior' },
-    responsible: 'Arquiteto Principal',
-    status: 'Monitoramento',
+    responsibles: ['Arquiteto Principal', 'Time de Engenharia'],
+    actionPlans: ['PA002'],
+    contingencyPlans: [],
   },
   {
     id: 'R005',
     name: 'Mudanças no GDPR afetando funcionalidades core',
-    category: 'Regulatório',
+    categories: ['Regulatório', 'Legal'],
     probability: { level: 3, label: 'Possível' },
     impact: { level: 4, label: 'Maior' },
-    responsible: 'Legal Counsel',
-    status: 'Em Mitigação',
+    responsibles: ['Legal Counsel'],
+    actionPlans: ['PA003'],
+    contingencyPlans: ['C002'],
   },
   {
     id: 'R006',
     name: 'Não conformidade com novas regulamentações de IA',
-    category: 'Regulatório',
+    categories: ['Regulatório', 'IA'],
     probability: { level: 4, label: 'Provável' },
     impact: { level: 3, label: 'Moderado' },
-    responsible: 'Chief Legal Officer',
-    status: 'Identificado',
+    responsibles: ['Chief Legal Officer', 'Head de IA'],
+    actionPlans: [],
+    contingencyPlans: [],
   },
   {
     id: 'R007',
     name: 'Entrada de Microsoft/Google no mercado de compliance',
-    category: 'Mercado',
+    categories: ['Mercado'],
     probability: { level: 3, label: 'Possível' },
     impact: { level: 5, label: 'Catastrófico' },
-    responsible: 'CEO',
-    status: 'Monitoramento',
+    responsibles: ['CEO', 'Diretoria'],
+    actionPlans: ['PA004'],
+    contingencyPlans: ['C003'],
   },
 ];
 
@@ -60,6 +65,16 @@ export const mockRisks: Risk[] = risksData.map(risk => ({
   ...risk,
   level: calculateRiskLevel(risk.probability.level, risk.impact.level),
 }));
+
+export const mockActionPlans: ActionPlan[] = [
+    { id: 'PA001', title: 'Implementar WAF', type: 'Ação', description: 'Implementar Web Application Firewall para mitigar ataques.', priority: 'Alta', status: 'Em Andamento', assignee: 'Time de Segurança', dueDate: '2024-09-30' },
+    { id: 'PA002', title: 'Refatorar Microsserviços', type: 'Ação', description: 'Iniciar projeto de refatoração da arquitetura legada.', priority: 'Alta', status: 'Planejado', assignee: 'Time de Engenharia', dueDate: '2025-03-31' },
+    { id: 'PA003', title: 'Revisar Política de Dados', type: 'Ação', description: 'Revisar e adaptar a política de privacidade de dados conforme novas diretrizes do GDPR.', priority: 'Média', status: 'Concluído', assignee: 'Legal Counsel', dueDate: '2024-07-15' },
+    { id: 'PA004', title: 'Análise Competitiva', type: 'Ação', description: 'Realizar análise competitiva aprofundada.', priority: 'Crítica', status: 'Em Andamento', assignee: 'Diretoria', dueDate: '2024-08-30' },
+    { id: 'C001', title: 'Plano de Comunicação de Crise', type: 'Contingência', description: 'Ativar plano de comunicação para incidentes de segurança.', priority: 'Alta', status: 'Planejado', assignee: 'Time de Comunicação', dueDate: 'N/A' },
+    { id: 'C002', title: 'Equipe Jurídica Externa', type: 'Contingência', description: 'Acionar equipe jurídica externa para avaliação de impacto regulatório.', priority: 'Média', status: 'Planejado', assignee: 'Chief Legal Officer', dueDate: 'N/A' },
+    { id: 'C003', title: 'Diversificação de Produto', type: 'Contingência', description: 'Acelerar plano de diversificação de produto.', priority: 'Alta', status: 'Planejado', assignee: 'CEO', dueDate: 'N/A' },
+];
 
 
 export const mockPolicies: Policy[] = [

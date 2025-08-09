@@ -13,7 +13,6 @@ import {
   DialogFooter,
   DialogClose,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
@@ -27,6 +26,9 @@ import { useRisks } from '@/contexts/risk-context';
 import type { Risk } from '@/lib/types';
 import { PlusCircle, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
+import { Checkbox } from '../ui/checkbox';
+import { mockActionPlans } from '@/lib/mock-data';
 
 const probabilityLevels = [
   { level: 1, label: 'Raro' },
@@ -44,13 +46,20 @@ const impactLevels = [
     { level: 5, label: 'Catastrófico' },
 ];
 
+const availableCategories = ['Tecnológico', 'Segurança', 'Financeiro', 'Legal', 'Regulatório', 'IA', 'Mercado'];
+const availableResponsibles = ['CTO', 'Time de Engenharia', 'Arquiteto Principal', 'Legal Counsel', 'Chief Legal Officer', 'Head de IA', 'CEO', 'Diretoria'];
+const actionPlans = mockActionPlans.filter(p => p.type === 'Ação');
+const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência');
+
+
 const riskSchema = z.object({
   name: z.string().min(1, 'O nome do risco é obrigatório.'),
-  category: z.string().min(1, 'A categoria é obrigatória.'),
-  responsible: z.string().min(1, 'O responsável é obrigatório.'),
+  categories: z.array(z.string()).min(1, 'Selecione ao menos uma categoria.'),
+  responsibles: z.array(z.string()).min(1, 'Selecione ao menos um responsável.'),
   probabilityLevel: z.coerce.number().min(1).max(5),
   impactLevel: z.coerce.number().min(1).max(5),
-  status: z.enum(['Em Mitigação', 'Monitoramento', 'Mitigado', 'Identificado']),
+  actionPlans: z.array(z.string()).optional(),
+  contingencyPlans: z.array(z.string()).optional(),
 });
 
 type RiskFormData = z.infer<typeof riskSchema>;
@@ -73,11 +82,12 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     resolver: zodResolver(riskSchema),
     defaultValues: {
       name: '',
-      category: '',
-      responsible: '',
+      categories: [],
+      responsibles: [],
       probabilityLevel: 1,
       impactLevel: 1,
-      status: 'Identificado',
+      actionPlans: [],
+      contingencyPlans: [],
     },
   });
 
@@ -85,44 +95,48 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     if (risk) {
       reset({
         name: risk.name,
-        category: risk.category,
-        responsible: risk.responsible,
+        categories: risk.categories,
+        responsibles: risk.responsibles,
         probabilityLevel: risk.probability.level,
         impactLevel: risk.impact.level,
-        status: risk.status,
+        actionPlans: risk.actionPlans,
+        contingencyPlans: risk.contingencyPlans,
       });
     } else {
       reset({
         name: '',
-        category: '',
-        responsible: '',
+        categories: [],
+        responsibles: [],
         probabilityLevel: 1,
         impactLevel: 1,
-        status: 'Identificado',
+        actionPlans: [],
+        contingencyPlans: [],
       });
     }
-  }, [risk, reset]);
+  }, [risk, reset, isOpen]);
 
   const onSubmit = (data: RiskFormData) => {
     const probability = probabilityLevels.find(p => p.level === data.probabilityLevel)!;
     const impact = impactLevels.find(i => i.level === data.impactLevel)!;
 
+    const riskPayload = {
+      name: data.name,
+      categories: data.categories,
+      responsibles: data.responsibles,
+      probability,
+      impact,
+      actionPlans: data.actionPlans || [],
+      contingencyPlans: data.contingencyPlans || [],
+    };
+
     if (risk) {
-      updateRisk(risk.id, {
-        ...data,
-        probability,
-        impact,
-      });
+      updateRisk(risk.id, riskPayload);
        toast({
         title: "Risco Atualizado!",
         description: `O risco "${data.name}" foi atualizado com sucesso.`,
       });
     } else {
-      addRisk({
-        ...data,
-        probability,
-        impact,
-      });
+      addRisk(riskPayload);
        toast({
         title: "Risco Adicionado!",
         description: `O risco "${data.name}" foi criado com sucesso.`,
@@ -137,6 +151,37 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     }
   };
 
+  const renderMultiSelectAccordion = (name: "categories" | "responsibles" | "actionPlans" | "contingencyPlans", title: string, options: {id: string, title: string}[]) => (
+    <Controller
+        name={name}
+        control={control}
+        render={({ field }) => (
+            <Accordion type="single" collapsible>
+                <AccordionItem value="item-1">
+                    <AccordionTrigger>{title} ({field.value?.length || 0})</AccordionTrigger>
+                    <AccordionContent className="p-2 max-h-48 overflow-y-auto">
+                        {options.map((option) => (
+                            <div key={option.id} className="flex items-center gap-2 p-1">
+                                <Checkbox
+                                    id={`${name}-${option.id}`}
+                                    checked={field.value?.includes(option.id)}
+                                    onCheckedChange={(checked) => {
+                                        const newValue = checked
+                                            ? [...(field.value || []), option.id]
+                                            : (field.value || []).filter((id) => id !== option.id);
+                                        field.onChange(newValue);
+                                    }}
+                                />
+                                <Label htmlFor={`${name}-${option.id}`}>{option.title}</Label>
+                            </div>
+                        ))}
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
+        )}
+    />
+);
+
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
@@ -144,7 +189,7 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
         <DialogHeader>
           <DialogTitle>{risk ? 'Editar Risco' : 'Adicionar Novo Risco'}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="grid gap-6 py-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 py-4">
             <div>
               <Label htmlFor="name">Nome do Risco</Label>
               <Controller
@@ -157,32 +202,13 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
               {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
             </div>
 
+            {renderMultiSelectAccordion("categories", "Categorias", availableCategories.map(c => ({id: c, title: c})))}
+            {errors.categories && <p className="text-sm text-destructive mt-1">{errors.categories.message}</p>}
+            
+            {renderMultiSelectAccordion("responsibles", "Responsáveis", availableResponsibles.map(r => ({id: r, title: r})))}
+            {errors.responsibles && <p className="text-sm text-destructive mt-1">{errors.responsibles.message}</p>}
+
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="category">Categoria</Label>
-              <Controller
-                name="category"
-                control={control}
-                render={({ field }) => (
-                  <Input id="category" {...field} className="mt-1" placeholder="Ex: Financeiro" />
-                )}
-              />
-              {errors.category && <p className="text-sm text-destructive mt-1">{errors.category.message}</p>}
-            </div>
-            <div>
-              <Label htmlFor="responsible">Responsável</Label>
-              <Controller
-                name="responsible"
-                control={control}
-                render={({ field }) => (
-                  <Input id="responsible" {...field} className="mt-1" placeholder="Ex: CTO, Time de Finanças" />
-                )}
-              />
-               {errors.responsible && <p className="text-sm text-destructive mt-1">{errors.responsible.message}</p>}
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-3 gap-4">
              <div>
                 <Label>Probabilidade</Label>
                 <Controller
@@ -217,27 +243,11 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
                     )}
                 />
              </div>
-            <div>
-                <Label>Status</Label>
-                 <Controller
-                    name="status"
-                    control={control}
-                    render={({ field }) => (
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <SelectTrigger className="mt-1">
-                                <SelectValue placeholder="Selecione" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="Identificado">Identificado</SelectItem>
-                                <SelectItem value="Em Mitigação">Em Mitigação</SelectItem>
-                                <SelectItem value="Monitoramento">Monitoramento</SelectItem>
-                                <SelectItem value="Mitigado">Mitigado</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    )}
-                />
-            </div>
           </div>
+            
+            {renderMultiSelectAccordion("actionPlans", "Planos de Ação", actionPlans)}
+            {renderMultiSelectAccordion("contingencyPlans", "Planos de Contingência", contingencyPlans)}
+
 
           <DialogFooter className="pt-4">
             <DialogClose asChild>

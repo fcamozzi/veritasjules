@@ -11,6 +11,7 @@ import {
   LogOut,
   SearchX,
   Settings,
+  Siren,
   Trash2,
   User,
 } from "lucide-react";
@@ -30,6 +31,7 @@ const navItems = [
   { href: "/risks", icon: GanttChartSquare, label: "Gestão de Riscos" },
   { href: "/risks/analysis", icon: SearchX, label: "Análise de Inconsistências" },
   { href: "/policies", icon: BookCopy, label: "Gestão de Políticas" },
+  { href: "/action-plans", icon: Siren, label: "Planos de Ação e Contingência" },
   { href: "/resources", icon: Library, label: "Base de Conhecimento" },
   { href: "/suggestions", icon: Lightbulb, label: "Sugerir Práticas" },
   { href: "/trash", icon: Trash2, label: "Lixeira" },

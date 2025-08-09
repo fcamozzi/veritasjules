@@ -104,12 +104,11 @@ export default function RisksPage() {
                   <TableRow>
                     <TableHead className="w-[100px]">ID</TableHead>
                     <TableHead>Nome do Risco</TableHead>
-                    <TableHead>Categoria</TableHead>
+                    <TableHead>Categorias</TableHead>
                     <TableHead>Probabilidade</TableHead>
                     <TableHead>Impacto</TableHead>
                     <TableHead>Nível</TableHead>
-                    <TableHead>Responsável</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>Responsáveis</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -122,7 +121,7 @@ export default function RisksPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="font-medium">{risk.name}</TableCell>
-                      <TableCell>{risk.category}</TableCell>
+                      <TableCell>{risk.categories.join(', ')}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className={cn("border", getProbabilityColor(risk.probability.level))}>
                           {risk.probability.label}
@@ -138,10 +137,7 @@ export default function RisksPage() {
                           {risk.level}
                         </Badge>
                       </TableCell>
-                      <TableCell>{risk.responsible}</TableCell>
-                      <TableCell>
-                        <Badge variant="secondary">{risk.status}</Badge>
-                      </TableCell>
+                      <TableCell>{risk.responsibles.join(', ')}</TableCell>
                       <TableCell className="text-right">
                         <TooltipProvider>
                             <div className="flex gap-2 justify-end">

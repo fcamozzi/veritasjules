@@ -24,7 +24,7 @@ export interface Requirement {
 export type Risk = {
   id: string;
   name: string;
-  category: string;
+  categories: string[];
   probability: {
     level: number;
     label: string;
@@ -34,8 +34,9 @@ export type Risk = {
     label: string;
   };
   level: 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO';
-  responsible: string;
-  status: 'Em Mitigação' | 'Monitoramento' | 'Mitigado' | 'Identificado';
+  responsibles: string[];
+  actionPlans: string[];
+  contingencyPlans: string[];
 };
 
 export interface Framework {
@@ -52,18 +53,12 @@ export interface Framework {
 export interface ActionPlan {
   id: string;
   title: string;
-  description: string;
   type: 'Ação' | 'Contingência';
+  description: string;
   priority: 'Baixa' | 'Média' | 'Alta' | 'Crítica';
   status: 'Planejado' | 'Em Andamento' | 'Concluído' | 'Cancelado';
   assignee: string;
-  startDate: Date;
-  dueDate: Date;
-  completionDate?: Date;
-  relatedRisks: string[];
-  budget: number;
-  progress: number;
-  attachments: string[];
+  dueDate: string;
 }
 
 export type Policy = {
