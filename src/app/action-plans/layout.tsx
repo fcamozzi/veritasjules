@@ -1,5 +1,5 @@
 import AppLayout from '@/components/app-layout';
-import { RiskProvider } from '@/contexts/risk-context';
+import { ActionPlanProvider } from '@/contexts/action-plan-context';
 
 export default function ActionPlansLayout({
   children,
@@ -7,8 +7,8 @@ export default function ActionPlansLayout({
   children: React.ReactNode;
 }) {
   return (
-    <RiskProvider>
+    <ActionPlanProvider>
         <AppLayout>{children}</AppLayout>
-    </RiskProvider>
+    </ActionPlanProvider>
     );
 }

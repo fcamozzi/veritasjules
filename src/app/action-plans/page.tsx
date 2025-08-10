@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from 'react';
 import { File, MoreHorizontal, PlusCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { mockActionPlans } from "@/lib/mock-data";
 import type { ActionPlan } from "@/lib/types";
+import { useActionPlans } from '@/contexts/action-plan-context';
+import { ActionPlanFormModal } from '@/components/action-plans/action-plan-form-modal';
+import { format, parseISO } from 'date-fns';
 
 const getPriorityVariant = (priority: ActionPlan['priority']) => {
     switch (priority) {
@@ -44,10 +47,36 @@ const getStatusVariant = (status: ActionPlan['status']) => {
 };
 
 export default function ActionPlansPage() {
-    const actionPlans = mockActionPlans.filter(p => p.type === 'Ação');
-    const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência');
+    const { actionPlans: allPlans } = useActionPlans();
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedPlan, setSelectedPlan] = useState<ActionPlan | null>(null);
+    
+    const actionPlans = allPlans.filter(p => p.type === 'Ação');
+    const contingencyPlans = allPlans.filter(p => p.type === 'Contingência');
 
-    const renderActionPlansTable = (data: typeof mockActionPlans) => (
+    const handleOpenModal = (plan?: ActionPlan) => {
+        setSelectedPlan(plan || null);
+        setIsModalOpen(true);
+    };
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+        setSelectedPlan(null);
+    };
+
+    const formatDate = (dateString?: string) => {
+        if (!dateString) return 'N/A';
+        try {
+            // Check if it's an ISO string (from new Date()) or 'YYYY-MM-DD' from mock-data
+            const date = dateString.includes('T') ? parseISO(dateString) : new Date(dateString + 'T00:00:00');
+            return format(date, 'dd/MM/yyyy');
+        } catch (error) {
+            console.error("Error formatting date:", dateString, error);
+            return 'Data inválida';
+        }
+    };
+    
+    const renderActionPlansTable = (data: ActionPlan[]) => (
         <Table>
             <TableHeader>
                 <TableRow>
@@ -76,7 +105,7 @@ export default function ActionPlansPage() {
                         <Badge variant={getStatusVariant(item.status)}>{item.status}</Badge>
                     </TableCell>
                     <TableCell>{item.assignee}</TableCell>
-                    <TableCell>{item.dueDate}</TableCell>
+                    <TableCell>{formatDate(item.dueDate)}</TableCell>
                     <TableCell>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -87,7 +116,7 @@ export default function ActionPlansPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                        <DropdownMenuItem>Editar</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => handleOpenModal(item)}>Editar</DropdownMenuItem>
                         <DropdownMenuItem>Mover para Lixeira</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -98,7 +127,7 @@ export default function ActionPlansPage() {
         </Table>
     );
 
-    const renderContingencyPlansTable = (data: typeof mockActionPlans) => (
+    const renderContingencyPlansTable = (data: ActionPlan[]) => (
         <Table>
             <TableHeader>
                 <TableRow>
@@ -122,8 +151,8 @@ export default function ActionPlansPage() {
                      <TableCell>
                         <Badge variant={getStatusVariant(item.status)}>{item.status}</Badge>
                     </TableCell>
-                    <TableCell>{item.lastSimulationDate || 'N/A'}</TableCell>
-                    <TableCell>{item.nextSimulationDate || 'N/A'}</TableCell>
+                    <TableCell>{formatDate(item.lastSimulationDate)}</TableCell>
+                    <TableCell>{formatDate(item.nextSimulationDate)}</TableCell>
                     <TableCell>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -134,7 +163,7 @@ export default function ActionPlansPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                        <DropdownMenuItem>Editar</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => handleOpenModal(item)}>Editar</DropdownMenuItem>
                         <DropdownMenuItem>Mover para Lixeira</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -146,6 +175,7 @@ export default function ActionPlansPage() {
     );
 
   return (
+    <>
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
@@ -162,7 +192,7 @@ export default function ActionPlansPage() {
                     Exportar
                     </span>
                 </Button>
-                <Button size="sm" className="h-8 gap-1">
+                <Button size="sm" className="h-8 gap-1" onClick={() => handleOpenModal()}>
                     <PlusCircle className="h-3.5 w-3.5" />
                     <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Adicionar Plano
@@ -186,5 +216,11 @@ export default function ActionPlansPage() {
         </Tabs>
       </CardContent>
     </Card>
+     <ActionPlanFormModal 
+        plan={selectedPlan}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
+    </>
   );
 }

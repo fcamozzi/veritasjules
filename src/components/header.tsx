@@ -20,6 +20,7 @@ import {
   ClipboardCheck,
   Landmark,
   Archive,
+  Bell,
 } from "lucide-react";
 import { signOut } from '@/firebase/config';
 import { auth } from '@/firebase/config';
@@ -43,7 +44,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 
 const navItems = [
@@ -161,6 +161,10 @@ export function AppHeader() {
           className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
+       <Button variant="outline" size="icon" className="h-10 w-10">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Toggle notifications</span>
+        </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
