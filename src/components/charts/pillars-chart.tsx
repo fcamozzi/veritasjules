@@ -45,7 +45,7 @@ export function PillarsChart() {
         <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart accessibilityLayer data={chartData}>
-              <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
+              <CartesianGrid vertical={false} stroke="hsl(var(--muted-foreground))" strokeDasharray="3 3" />
               <XAxis
                 dataKey="pillar"
                 tickLine={false}

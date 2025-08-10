@@ -60,7 +60,7 @@ export function AuditChart() {
                 top: 10,
               }}
             >
-              <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
+              <CartesianGrid vertical={false} stroke="hsl(var(--muted-foreground))" strokeDasharray="3 3" />
               <XAxis
                 dataKey="quarter"
                 tickLine={false}

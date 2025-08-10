@@ -73,7 +73,7 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
                     data={chartData}
                     margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
                 >
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="hsl(var(--muted-foreground))" />
                     <XAxis
                     dataKey="id"
                     tickLine={false}

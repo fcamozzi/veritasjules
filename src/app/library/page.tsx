@@ -85,7 +85,7 @@ function AssessmentsContent() {
                             <h3 className="font-semibold text-lg mb-4 text-center">Gráfico de Resultados</h3>
                             <ResponsiveContainer width="100%" height={250}>
                                 <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 20, left: 40, bottom: 5 }}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted-foreground))" />
                                     <XAxis type="number" domain={[0, 100]} />
                                     <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
                                     <Tooltip
