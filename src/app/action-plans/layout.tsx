@@ -1,5 +1,5 @@
 import AppLayout from '@/components/app-layout';
-import { ActionPlanProvider } from '@/contexts/action-plan-context';
+// import { ActionPlanProvider } from '@/contexts/action-plan-context'; // Provider is now at a higher level
 
 export default function ActionPlansLayout({
   children,
@@ -7,8 +7,8 @@ export default function ActionPlansLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ActionPlanProvider>
+    // <ActionPlanProvider>
         <AppLayout>{children}</AppLayout>
-    </ActionPlanProvider>
+    // </ActionPlanProvider>
     );
 }

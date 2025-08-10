@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import React from 'react';
+import React, { useMemo } from 'react';
 import { usePathname, useRouter } from "next/navigation";
 import {
   PanelLeft,
@@ -21,9 +21,12 @@ import {
   Landmark,
   Archive,
   Bell,
+  AlertTriangle,
+  CalendarClock,
 } from "lucide-react";
 import { signOut } from '@/firebase/config';
 import { auth } from '@/firebase/config';
+import { parseISO, isAfter } from 'date-fns';
 
 import {
   Breadcrumb,
@@ -41,10 +44,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
+import { useRisks } from "@/contexts/risk-context";
+import { useActionPlans } from "@/contexts/action-plan-context";
+import { Badge } from "./ui/badge";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -102,6 +109,62 @@ function BreadcrumbNav() {
 export function AppHeader() {
   const router = useRouter();
   const { toast } = useToast();
+  const { activeRisks } = useRisks();
+  const { actionPlans } = useActionPlans();
+
+  const notifications = useMemo(() => {
+    const today = new Date();
+    const alerts = [];
+
+    // Riscos Extremos
+    const extremeRisks = activeRisks.filter(r => r.level === 'EXTREMO');
+    if (extremeRisks.length > 0) {
+        alerts.push({ 
+            type: 'extreme_risk', 
+            count: extremeRisks.length,
+            title: `${extremeRisks.length} Risco(s) Extremo(s)`,
+            href: '/risks', 
+            icon: <AlertTriangle className="h-4 w-4 text-destructive" /> 
+        });
+    }
+
+    // Planos de Ação Atrasados
+    const overdueActionPlans = actionPlans.filter(p => 
+        p.type === 'Ação' && 
+        p.status !== 'Implantados' &&
+        p.dueDate && p.dueDate !== 'N/A' &&
+        isAfter(today, parseISO(p.dueDate))
+    );
+     if (overdueActionPlans.length > 0) {
+        alerts.push({ 
+            type: 'overdue_action_plan',
+            count: overdueActionPlans.length,
+            title: `${overdueActionPlans.length} Plano(s) de Ação Atrasado(s)`,
+            href: '/action-plans',
+            icon: <CalendarClock className="h-4 w-4 text-orange-500" />
+        });
+    }
+
+    // Simulações de Contingência Atrasadas
+    const overdueContingencyPlans = actionPlans.filter(p => 
+        p.type === 'Contingência' &&
+        p.nextSimulationDate && p.nextSimulationDate !== 'N/A' &&
+        isAfter(today, parseISO(p.nextSimulationDate))
+    );
+    if (overdueContingencyPlans.length > 0) {
+        alerts.push({
+            type: 'overdue_contingency_plan',
+            count: overdueContingencyPlans.length,
+            title: `${overdueContingencyPlans.length} Simulação(ões) de Contingência Atrasada(s)`,
+            href: '/action-plans',
+            icon: <CalendarClock className="h-4 w-4 text-yellow-500" />
+        });
+    }
+
+    return alerts;
+  }, [activeRisks, actionPlans]);
+
+  const totalNotifications = notifications.reduce((acc, curr) => acc + curr.count, 0);
 
   const handleLogout = async () => {
     try {
@@ -161,10 +224,39 @@ export function AppHeader() {
           className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
-       <Button variant="outline" size="icon" className="h-10 w-10">
-            <Bell className="h-5 w-5" />
-            <span className="sr-only">Toggle notifications</span>
-        </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="icon" className="h-10 w-10 relative">
+                <Bell className="h-5 w-5" />
+                {totalNotifications > 0 && (
+                    <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 rounded-full flex items-center justify-center p-0">
+                        {totalNotifications}
+                    </Badge>
+                )}
+                <span className="sr-only">Toggle notifications</span>
+            </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-80">
+            <DropdownMenuLabel>Notificações</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {notifications.length > 0 ? (
+                <DropdownMenuGroup>
+                    {notifications.map((notification) => (
+                        <DropdownMenuItem key={notification.type} asChild>
+                            <Link href={notification.href} className="flex items-center gap-2 cursor-pointer">
+                                {notification.icon}
+                                <span>{notification.title}</span>
+                            </Link>
+                        </DropdownMenuItem>
+                    ))}
+                </DropdownMenuGroup>
+            ) : (
+                <DropdownMenuItem disabled>
+                    Nenhuma notificação nova.
+                </DropdownMenuItem>
+            )}
+        </DropdownMenuContent>
+      </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button

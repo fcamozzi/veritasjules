@@ -1,5 +1,5 @@
 import AppLayout from '@/components/app-layout';
-import { RiskProvider } from '@/contexts/risk-context';
+// import { RiskProvider } from '@/contexts/risk-context'; // Provider is now at a higher level
 
 export default function RisksLayout({
   children,
@@ -7,8 +7,8 @@ export default function RisksLayout({
   children: React.ReactNode;
 }) {
   return (
-    <RiskProvider>
+    // <RiskProvider>
         <AppLayout>{children}</AppLayout>
-    </RiskProvider>
+    // </RiskProvider>
     );
 }
