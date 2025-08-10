@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Pie, PieChart, Tooltip, Legend } from "recharts"
+import { Pie, PieChart, Tooltip } from "recharts"
 
 import {
   Card,
@@ -51,7 +51,7 @@ export function TrainingChart() {
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-h-[300px]"
         >
           <PieChart>
             <Tooltip
