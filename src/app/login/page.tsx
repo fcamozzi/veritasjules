@@ -77,11 +77,11 @@ export default function LoginPage() {
         className="-z-10 filter brightness-50"
       />
       <div className="z-10 text-center mb-8">
-            <h1 className="text-5xl font-bold text-white tracking-wider flex items-center justify-center gap-3">
+            <h1 className="text-5xl font-bold text-gray-300 tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12 text-primary" />
                 <span className="text-primary">VERITAS</span><sup className="text-2xl -top-3 text-primary">™</sup>
             </h1>
-            <p className="text-white mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
+            <p className="text-gray-300 mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
       <Card className="w-full max-w-sm shadow-lg bg-card backdrop-blur-sm">
         <CardHeader>
@@ -167,7 +167,7 @@ export default function LoginPage() {
               </a>
             </div>
         </CardContent>
-        <CardFooter className="flex flex-col items-center justify-center text-xs text-foreground pt-4">
+        <CardFooter className="flex flex-col items-center justify-center text-xs text-gray-400 pt-4">
             <p>Uma Aplicação <span className="text-primary font-semibold">VERITAS</span><sup className="text-xxs -top-1 text-primary">™</sup></p>
             <p>Est. 2025</p>
         </CardFooter>
