@@ -1,3 +1,4 @@
+
 import type { Risk, Policy, Resource, ActionPlan, AssessmentPillar, CompletedAssessment, MeetingRecord } from './types';
 
 const calculateRiskLevel = (probability: number, impact: number): 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO' => {
@@ -45,7 +46,7 @@ const risksData: Omit<Risk, 'level'>[] = [
     categories: ['Regulatório', 'IA'],
     probability: { level: 4, label: 'Provável' },
     impact: { level: 3, label: 'Moderado' },
-    responsibles: ['Chief Legal Officer', 'Head de IA'],
+    responsibles: ['Conselheiro de Compliance', 'Head de IA'],
     actionPlans: [],
     contingencyPlans: [],
   },
@@ -72,7 +73,7 @@ export const mockActionPlans: ActionPlan[] = [
     { id: 'PA003', title: 'Revisar Política de Dados', type: 'Ação', description: 'Revisar e adaptar a política de privacidade de dados conforme novas diretrizes do GDPR.', priority: 'Média', status: 'Implantados', assignee: 'Legal Counsel', dueDate: '2024-07-15' },
     { id: 'PA004', title: 'Análise Competitiva', type: 'Ação', description: 'Realizar análise competitiva aprofundada.', priority: 'Crítica', status: 'Em Implantação', assignee: 'Diretoria', dueDate: '2024-08-30' },
     { id: 'C001', title: 'Plano de Comunicação de Crise', type: 'Contingência', description: 'Ativar plano de comunicação para incidentes de segurança.', priority: 'Alta', status: 'Existente', assignee: 'Time de Comunicação', dueDate: 'N/A', lastSimulationDate: '2024-03-10', nextSimulationDate: '2024-09-10' },
-    { id: 'C002', title: 'Equipe Jurídica Externa', type: 'Contingência', description: 'Acionar equipe jurídica externa para avaliação de impacto regulatório.', priority: 'Média', status: 'Existente', assignee: 'Chief Legal Officer', dueDate: 'N/A', lastSimulationDate: '2024-01-20', nextSimulationDate: '2025-01-20' },
+    { id: 'C002', title: 'Equipe Jurídica Externa', type: 'Contingência', description: 'Acionar equipe jurídica externa para avaliação de impacto regulatório.', priority: 'Média', status: 'Existente', assignee: 'Conselheiro de Compliance', dueDate: 'N/A', lastSimulationDate: '2024-01-20', nextSimulationDate: '2025-01-20' },
     { id: 'C003', title: 'Diversificação de Produto', type: 'Contingência', description: 'Acelerar plano de diversificação de produto.', priority: 'Alta', status: 'Existente', assignee: 'CEO', dueDate: 'N/A', lastSimulationDate: 'N/A', nextSimulationDate: '2024-12-01' },
 ];
 
@@ -102,7 +103,7 @@ export const mockAssessmentPillars: AssessmentPillar[] = [
       { id: 'q1', question: 'A responsabilidade pela gestão de riscos está claramente definida e atribuída (ex: Comitê de Riscos)?' },
       { id: 'q2', question: 'Existe uma política de gestão de riscos formalizada, aprovada e comunicada?' },
       { id: 'q3', question: 'O apetite a risco da organização está definido e alinhado com a estratégia de negócios?' },
-      { id: 'q13', question: 'O programa de compliance possui um responsável (ex: Chief Compliance Officer) com autonomia e recursos adequados?' },
+      { id: 'q13', question: 'O programa de compliance possui um responsável (ex: Conselheiro de Compliance) com autonomia e recursos adequados?' },
       { id: 'q14', question: 'As métricas de desempenho de GRC (KPIs e KRIs) são reportadas e analisadas criticamente pela alta gestão?' },
     ],
   },
@@ -169,7 +170,7 @@ export const mockCompletedAssessments: CompletedAssessment[] = [
 ];
 
 export const mockMeetingRecords: MeetingRecord[] = [
-  { id: 'M001', title: 'Reunião Trimestral do Comitê de Riscos', date: '2024-05-20', participants: ['CEO', 'CFO', 'CTO', 'Chief Legal Officer'], url: '#' },
+  { id: 'M001', title: 'Reunião Trimestral do Comitê de Riscos', date: '2024-05-20', participants: ['CEO', 'CFO', 'CTO', 'Conselheiro de Compliance'], url: '#' },
   { id: 'M002', title: 'Análise de Riscos do Projeto Phoenix', date: '2024-05-15', participants: ['Head de IA', 'Arquiteto Principal', 'Time de Engenharia'], url: '#' },
   { id: 'M003', title: 'Revisão da Política de Segurança da Informação', date: '2024-04-30', participants: ['CTO', 'Time de Segurança', 'Legal Counsel'], url: '#' },
 ];

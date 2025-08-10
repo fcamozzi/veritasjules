@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -10,8 +11,9 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle, AlertTriangle } from 'lucide-react';
+import { CheckCircle, AlertTriangle, Info } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const maturityLevels = [
   { value: 0, label: 'Inexistente' },
@@ -72,11 +74,20 @@ export default function AssessmentPage() {
       <CardHeader>
         <CardTitle>Autoavaliação de Maturidade em Gestão de Riscos</CardTitle>
         <CardDescription>
-          Responda ao questionário para avaliar o nível de maturidade dos processos de GRC da sua organização.
+          Avalie o nível de maturidade dos processos de GRC da sua organização.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-8">
+            <Alert>
+                <Info className="h-4 w-4" />
+                <AlertTitle>Seja Honesto em Suas Respostas</AlertTitle>
+                <AlertDescription>
+                    Para que a avaliação gere um resultado preciso e útil, é fundamental que suas respostas reflitam a realidade atual dos processos da sua empresa.
+                </AlertDescription>
+            </Alert>
+
+
             <div className="space-y-2">
                 <div className="flex justify-between items-center mb-1">
                     <Label>Progresso</Label>
@@ -93,10 +104,10 @@ export default function AssessmentPage() {
                     <div className="space-y-6 p-2">
                         {pillar.questions.map((q) => (
                         <div key={q.id}>
-                            <Label className="font-medium text-base">{q.question}</Label>
+                            <Label className="font-semibold text-base">{q.question}</Label>
                             <RadioGroup
                             onValueChange={(value) => handleAnswerChange(q.id, value)}
-                            className="mt-3 flex flex-wrap gap-4"
+                            className="mt-3 flex flex-wrap gap-x-6 gap-y-3"
                             >
                             {maturityLevels.map((level) => (
                                 <div key={level.value} className="flex items-center space-x-2">

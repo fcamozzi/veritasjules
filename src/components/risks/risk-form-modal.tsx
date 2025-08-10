@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from 'react';
@@ -47,7 +48,7 @@ const impactLevels = [
 ];
 
 const availableCategories = ['Tecnológico', 'Segurança', 'Financeiro', 'Legal', 'Regulatório', 'IA', 'Mercado'];
-const availableResponsibles = ['CTO', 'Time de Engenharia', 'Arquiteto Principal', 'Legal Counsel', 'Chief Legal Officer', 'Head de IA', 'CEO', 'Diretoria'];
+const availableResponsibles = ['CTO', 'Time de Engenharia', 'Arquiteto Principal', 'Legal Counsel', 'Conselheiro de Compliance', 'Head de IA', 'CEO', 'Diretoria'];
 const actionPlans = mockActionPlans.filter(p => p.type === 'Ação');
 const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência');
 
