@@ -65,7 +65,7 @@ export default function ActionPlansPage() {
     };
 
     const formatDate = (dateString?: string) => {
-        if (!dateString) return 'N/A';
+        if (!dateString || dateString === 'N/A') return 'N/A';
         try {
             // Check if it's an ISO string (from new Date()) or 'YYYY-MM-DD' from mock-data
             const date = dateString.includes('T') ? parseISO(dateString) : new Date(dateString + 'T00:00:00');
