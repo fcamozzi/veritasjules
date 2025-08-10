@@ -58,10 +58,10 @@ export default function CompliancePillarsPage() {
           <CardDescription>Entenda a origem, a finalidade e as vantagens de um programa de governança e conformidade.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-muted-foreground">
+          <p>
             A palavra "Compliance" vem do verbo em inglês "to comply", que significa agir de acordo com uma regra, uma instrução ou um comando. No mundo corporativo, <strong>Compliance é o conjunto de disciplinas para fazer cumprir as normas</strong> legais e regulamentares, as políticas e as diretrizes estabelecidas para o negócio, bem como evitar, detectar e tratar quaisquer desvios ou inconformidades que possam ocorrer.
           </p>
-          <p className="text-muted-foreground">
+          <p>
             Sua origem como instrumento de controle interno remonta ao início do século XX nos Estados Unidos, com a criação do Banco Central Americano (FED) em 1913. No entanto, ganhou força globalmente a partir da década de 1970 com leis como o FCPA (Foreign Corrupt Practices Act), que visava combater a corrupção por empresas americanas no exterior. Hoje, é um elemento central da <strong>Governança, Risco e Compliance (GRC)</strong>.
           </p>
         </CardContent>
@@ -87,7 +87,7 @@ export default function CompliancePillarsPage() {
             ].map((benefit, index) => (
               <li key={index} className="flex items-start">
                 <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
-                <span className="text-muted-foreground">{benefit}</span>
+                <span>{benefit}</span>
               </li>
             ))}
           </ul>
