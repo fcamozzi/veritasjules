@@ -128,7 +128,7 @@ export default function RisksPage() {
                         <TooltipProvider>
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button variant="ghost" size="icon">
+                              <Button variant="outline" size="icon" className="border-primary/50 text-primary hover:bg-primary/10 hover:text-primary">
                                 <Info className="h-4 w-4" />
                               </Button>
                             </TooltipTrigger>
