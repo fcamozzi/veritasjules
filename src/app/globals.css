@@ -92,12 +92,4 @@
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--primary) / 0.7);
   }
-
-  .text-stroke {
-    -webkit-text-stroke-width: 1px;
-    -webkit-text-stroke-color: #374151; /* gray-700 */
-  }
-  .dark .text-stroke {
-    -webkit-text-stroke-color: #1f2937; /* gray-800 */
-  }
 }

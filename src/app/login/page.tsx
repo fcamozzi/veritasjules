@@ -69,7 +69,7 @@ export default function LoginPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-center mb-8">
-            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center justify-center gap-3 text-stroke">
+            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12" />
                 VERITAS<sup className="text-2xl -top-3">™</sup>
             </h1>
