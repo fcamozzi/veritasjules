@@ -1,4 +1,4 @@
-import type { Risk, Policy, Resource, ActionPlan, AssessmentPillar, CompletedAssessment } from './types';
+import type { Risk, Policy, Resource, ActionPlan, AssessmentPillar, CompletedAssessment, MeetingRecord } from './types';
 
 const calculateRiskLevel = (probability: number, impact: number): 'BAIXO' | 'MÉDIO' | 'ALTO' | 'EXTREMO' => {
   const score = probability * impact;
@@ -166,4 +166,10 @@ export const mockCompletedAssessments: CompletedAssessment[] = [
     },
     overallScore: 58,
   },
+];
+
+export const mockMeetingRecords: MeetingRecord[] = [
+  { id: 'M001', title: 'Reunião Trimestral do Comitê de Riscos', date: '2024-05-20', participants: ['CEO', 'CFO', 'CTO', 'Chief Legal Officer'], url: '#' },
+  { id: 'M002', title: 'Análise de Riscos do Projeto Phoenix', date: '2024-05-15', participants: ['Head de IA', 'Arquiteto Principal', 'Time de Engenharia'], url: '#' },
+  { id: 'M003', title: 'Revisão da Política de Segurança da Informação', date: '2024-04-30', participants: ['CTO', 'Time de Segurança', 'Legal Counsel'], url: '#' },
 ];

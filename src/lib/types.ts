@@ -107,3 +107,11 @@ export type CompletedAssessment = {
   };
   overallScore: number;
 };
+
+export type MeetingRecord = {
+    id: string;
+    title: string;
+    date: string;
+    participants: string[];
+    url: string;
+};
