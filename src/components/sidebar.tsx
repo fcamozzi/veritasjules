@@ -102,11 +102,11 @@ export function AppSidebar() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8",
+                    "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-300 ease-in-out hover:scale-110 hover:text-foreground md:h-8 md:w-8",
                     pathname.startsWith(item.href) && "bg-accent text-accent-foreground"
                   )}
                 >
-                  <item.icon className={cn("h-5 w-5", 
+                  <item.icon className={cn("h-5 w-5 transition-colors duration-300", 
                      pathname.startsWith(item.href) ? "text-accent-foreground" : iconColors[item.href] || "text-gray-400"
                   )} />
                   <span className="sr-only">{item.label}</span>
@@ -123,9 +123,9 @@ export function AppSidebar() {
               <TooltipTrigger asChild>
                 <Link
                   href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-300 ease-in-out hover:scale-110 hover:text-foreground md:h-8 md:w-8"
                 >
-                    <User className="h-5 w-5 text-gray-400" />
+                    <User className="h-5 w-5 text-gray-400 transition-colors duration-300" />
                     <span className="sr-only">Perfil</span>
                 </Link>
               </TooltipTrigger>
@@ -133,8 +133,8 @@ export function AppSidebar() {
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-muted-foreground" onClick={handleLogout}>
-                  <LogOut className="h-5 w-5 text-gray-400" />
+                <Button variant="ghost" size="icon" className="text-muted-foreground transition-all duration-300 ease-in-out hover:scale-110" onClick={handleLogout}>
+                  <LogOut className="h-5 w-5 text-gray-400 transition-colors duration-300" />
                    <span className="sr-only">Sair</span>
                 </Button>
               </TooltipTrigger>
