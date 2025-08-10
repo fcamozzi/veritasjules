@@ -47,6 +47,21 @@ const navItems = [
   { href: "/trash", icon: Trash2, label: "Lixeira" },
 ];
 
+const iconColors: { [key: string]: string } = {
+    "/dashboard": "text-blue-400",
+    "/compliance": "text-green-400",
+    "/risks": "text-orange-400",
+    "/risks/analysis": "text-red-400",
+    "/policies": "text-indigo-400",
+    "/action-plans": "text-yellow-400",
+    "/resources": "text-teal-400",
+    "/assessment": "text-cyan-400",
+    "/library": "text-purple-400",
+    "/suggestions": "text-pink-400",
+    "/trash": "text-gray-400",
+};
+
+
 export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -91,7 +106,9 @@ export function AppSidebar() {
                     pathname.startsWith(item.href) && "bg-accent text-accent-foreground"
                   )}
                 >
-                  <item.icon className={cn("h-5 w-5", pathname.startsWith(item.href) ? "text-accent-foreground" : "text-primary" )} />
+                  <item.icon className={cn("h-5 w-5", 
+                     pathname.startsWith(item.href) ? "text-accent-foreground" : iconColors[item.href] || "text-gray-400"
+                  )} />
                   <span className="sr-only">{item.label}</span>
                 </Link>
               </TooltipTrigger>
@@ -108,7 +125,7 @@ export function AppSidebar() {
                   href="#"
                   className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
                 >
-                    <User className="h-5 w-5" />
+                    <User className="h-5 w-5 text-gray-400" />
                     <span className="sr-only">Perfil</span>
                 </Link>
               </TooltipTrigger>
@@ -117,7 +134,7 @@ export function AppSidebar() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" className="text-muted-foreground" onClick={handleLogout}>
-                  <LogOut className="h-5 w-5" />
+                  <LogOut className="h-5 w-5 text-gray-400" />
                    <span className="sr-only">Sair</span>
                 </Button>
               </TooltipTrigger>
