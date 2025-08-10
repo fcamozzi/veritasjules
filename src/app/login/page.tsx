@@ -168,8 +168,8 @@ export default function LoginPage() {
             </div>
         </CardContent>
         <CardFooter className="flex flex-col items-center justify-center text-xs text-gray-400 pt-4">
-            <p>Uma Aplicação <span className="text-primary font-semibold">VERITAS</span><sup className="text-xxs -top-1 text-primary">™</sup></p>
-            <p>Est. 2025</p>
+            <p className="font-semibold text-foreground">Uma Aplicação <span className="text-primary font-semibold">VERITAS</span><sup className="text-xxs -top-1 text-primary">™</sup></p>
+            <p className="font-semibold text-foreground">Est. 2025</p>
         </CardFooter>
       </Card>
     </div>
