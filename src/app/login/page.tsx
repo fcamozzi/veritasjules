@@ -141,7 +141,7 @@ export default function LoginPage() {
                   <span className="w-full border-t"></span>
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-foreground">Ou continue com</span>
+                  <span className="px-2 text-foreground">Ou continue com</span>
               </div>
             </div>
 
