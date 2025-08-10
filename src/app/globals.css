@@ -68,7 +68,7 @@
     @apply bg-gradient-to-br from-gray-300 via-white to-black text-foreground;
   }
   .recharts-cartesian-axis-tick, .recharts-legend-item {
-    @apply font-semibold;
+    @apply font-semibold text-foreground;
   }
 }
 
