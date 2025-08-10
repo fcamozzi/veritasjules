@@ -67,7 +67,7 @@
   body {
     @apply bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 text-foreground;
   }
-  .recharts-cartesian-axis-tick {
+  .recharts-cartesian-axis-tick, .recharts-legend-item {
     @apply font-semibold;
   }
 }

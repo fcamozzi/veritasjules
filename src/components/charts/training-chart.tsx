@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Pie, PieChart, Tooltip } from "recharts"
+import { Pie, PieChart, Tooltip, Legend } from "recharts"
 
 import {
   Card,
