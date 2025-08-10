@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { CheckCircle, AlertTriangle, Info, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
+import { TermTooltip } from '@/components/term-tooltip';
 
 const maturityLevels = [
   { value: 0, label: 'Inexistente' },
@@ -20,8 +21,19 @@ const maturityLevels = [
   { value: 2, label: 'Desenvolvendo' },
   { value: 3, label: 'Definido' },
   { value: 4, label: 'Gerenciado' },
-  { value: 5, 'label': 'Otimizado' },
+  { value: 5, label: 'Otimizado' },
 ];
+
+const renderQuestionText = (text: string) => {
+    const parts = text.split(/(\[\[.*?\]\])/g);
+    return parts.map((part, index) => {
+        if (part.startsWith('[[') && part.endsWith(']]')) {
+            const [term, explanation] = part.slice(2, -2).split('|');
+            return <TermTooltip key={index} term={term} explanation={explanation}>{term}</TermTooltip>;
+        }
+        return part;
+    });
+};
 
 export default function AssessmentPage() {
   const router = useRouter();
@@ -35,6 +47,12 @@ export default function AssessmentPage() {
   
   const answeredInCurrentPillar = questionsInCurrentPillar.filter(id => answers[id] !== undefined).length;
   const isCurrentPillarComplete = answeredInCurrentPillar === questionsInCurrentPillar.length;
+  
+  let questionCounter = 0;
+    for (let i = 0; i < currentPillarIndex; i++) {
+        questionCounter += mockAssessmentPillars[i].questions.length;
+    }
+
 
   const handleAnswerChange = (questionId: string, value: string) => {
     setAnswers((prev) => ({
@@ -129,28 +147,29 @@ export default function AssessmentPage() {
             <div className="space-y-8">
                 <h2 className="text-2xl font-semibold text-center">{currentPillar.title}</h2>
                 <div className="space-y-8">
-                    {currentPillar.questions.map((q) => (
-                        <div key={q.id} className="p-4 border rounded-md">
-                            <Label className="font-semibold text-base leading-relaxed">{q.question}</Label>
-                            <RadioGroup
-                                onValueChange={(value) => handleAnswerChange(q.id, value)}
-                                value={String(answers[q.id] ?? '')}
-                                className="mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
-                            >
-                                {maturityLevels.map((level) => (
-                                    <div key={level.value}>
-                                        <RadioGroupItem value={String(level.value)} id={`${q.id}-${level.value}`} className="peer sr-only" />
-                                        <Label 
-                                            htmlFor={`${q.id}-${level.value}`}
-                                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
-                                        >
-                                            {level.label}
+                    {currentPillar.questions.map((q, index) => {
+                        const questionNumber = questionCounter + index + 1;
+                        return (
+                            <div key={q.id} className="p-4 border rounded-md">
+                                <Label className="font-semibold text-base leading-relaxed flex items-start">
+                                    <span className="mr-2 font-bold">{questionNumber}.</span>
+                                    <span>{renderQuestionText(q.question)}</span>
+                                </Label>
+                                <RadioGroup
+                                    onValueChange={(value) => handleAnswerChange(q.id, value)}
+                                    value={String(answers[q.id] ?? '')}
+                                    className="mt-4 flex flex-col space-y-2"
+                                >
+                                    {maturityLevels.map((level) => (
+                                        <Label key={level.value} htmlFor={`${q.id}-${level.value}`} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent cursor-pointer">
+                                            <RadioGroupItem value={String(level.value)} id={`${q.id}-${level.value}`} />
+                                            <span>{level.label}</span>
                                         </Label>
-                                    </div>
-                                ))}
-                            </RadioGroup>
-                        </div>
-                    ))}
+                                    ))}
+                                </RadioGroup>
+                            </div>
+                        )
+                    })}
                 </div>
             </div>
         </div>
@@ -176,3 +195,4 @@ export default function AssessmentPage() {
     </Card>
   );
 }
+

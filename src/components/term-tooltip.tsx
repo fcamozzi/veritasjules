@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -8,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { HelpCircle } from "lucide-react";
+import { cn } from '@/lib/utils';
 
 interface TermTooltipProps {
   term: string;
@@ -29,9 +31,9 @@ export function TermTooltip({ term, explanation, children }: TermTooltipProps) {
              </span>
           )}
         </TooltipTrigger>
-        <TooltipContent className="max-w-xs text-center" side="top">
+        <TooltipContent className={cn("max-w-xs text-center bg-yellow-100/90 text-yellow-900 border-yellow-200 text-sm")} side="top">
           <p className="font-bold">{term}</p>
-          <p className="text-sm text-muted-foreground">{explanation}</p>
+          <p>{explanation}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
