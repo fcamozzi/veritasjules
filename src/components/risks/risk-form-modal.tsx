@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { useForm, Controller, useFormState } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,7 @@ import { Checkbox } from '../ui/checkbox';
 import { mockActionPlans } from '@/lib/mock-data';
 import { ScrollArea } from '../ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { Input } from '../ui/input';
 
 
 const probabilityLevels = [
@@ -108,8 +109,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
         if (risk) {
           reset({
             name: risk.name,
-            causes: risk.causes.join('\n'),
-            consequences: risk.consequences.join('\n'),
+            causes: risk.causes.join('\\n'),
+            consequences: risk.consequences.join('\\n'),
             categories: risk.categories,
             responsibles: risk.responsibles,
             probabilityLevel: risk.probability.level,
@@ -146,8 +147,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
 
     const riskPayload = {
       name: data.name,
-      causes: data.causes?.split('\n').filter(c => c.trim() !== '') || [],
-      consequences: data.consequences?.split('\n').filter(c => c.trim() !== '') || [],
+      causes: data.causes?.split('\\n').filter(c => c.trim() !== '') || [],
+      consequences: data.consequences?.split('\\n').filter(c => c.trim() !== '') || [],
       categories: data.categories,
       responsibles: data.responsibles,
       probability,
@@ -183,25 +184,29 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
         name={name}
         control={control}
         render={({ field }) => (
-            <Accordion type="single" collapsible>
-                <AccordionItem value="item-1">
-                    <AccordionTrigger>{title} ({field.value?.length || 0})</AccordionTrigger>
-                    <AccordionContent className="p-2 max-h-48 overflow-y-auto">
-                        {options.map((option) => (
-                            <div key={option.id} className="flex items-center gap-2 p-1">
-                                <Checkbox
-                                    id={`${name}-${option.id}`}
-                                    checked={field.value?.includes(option.id)}
-                                    onCheckedChange={(checked) => {
-                                        const newValue = checked
-                                            ? [...(field.value || []), option.id]
-                                            : (field.value || []).filter((id) => id !== option.id);
-                                        field.onChange(newValue);
-                                    }}
-                                />
-                                <Label htmlFor={`${name}-${option.id}`}>{option.title}</Label>
-                            </div>
-                        ))}
+            <Accordion type="single" collapsible className="w-full border-b">
+                <AccordionItem value="item-1" className="border-none">
+                    <AccordionTrigger className="py-2 text-sm">{title} ({field.value?.length || 0})</AccordionTrigger>
+                    <AccordionContent>
+                      <ScrollArea className="h-40">
+                          <div className="space-y-2 p-1">
+                          {options.map((option) => (
+                              <div key={option.id} className="flex items-center gap-2 p-1">
+                                  <Checkbox
+                                      id={`${name}-${option.id}`}
+                                      checked={field.value?.includes(option.id)}
+                                      onCheckedChange={(checked) => {
+                                          const newValue = checked
+                                              ? [...(field.value || []), option.id]
+                                              : (field.value || []).filter((id) => id !== option.id);
+                                          field.onChange(newValue);
+                                      }}
+                                  />
+                                  <Label htmlFor={`${name}-${option.id}`} className="font-normal">{option.title}</Label>
+                              </div>
+                          ))}
+                          </div>
+                      </ScrollArea>
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
@@ -212,21 +217,21 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[625px] max-h-[90vh] flex flex-col">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] flex flex-col">
         <DialogHeader>
           <DialogTitle>{risk ? 'Editar Risco' : 'Adicionar Novo Risco'} - Etapa {step} de 2</DialogTitle>
         </DialogHeader>
         <ScrollArea className="flex-grow pr-6 -mr-6">
-            <div className="pr-6">
+            <div className="pr-6 space-y-4">
                  {step === 1 && (
-                     <div className="grid gap-4 py-4">
+                     <div className="space-y-4 py-4">
                         <div>
                           <Label htmlFor="name">Nome do Risco</Label>
                           <Controller
                             name="name"
                             control={control}
                             render={({ field }) => (
-                              <Textarea id="name" {...field} className="mt-1" placeholder="Descreva o risco..." />
+                              <Input id="name" {...field} className="mt-1" placeholder="Descreva o risco..." />
                             )}
                           />
                           {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
@@ -268,14 +273,14 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
                 )}
                 
                 {step === 2 && (
-                    <div className="grid gap-4 py-4">
+                    <div className="space-y-4 py-4">
                         {renderMultiSelectAccordion("categories", "Categorias", availableCategories.map(c => ({id: c, title: c})))}
                          {errors.categories && <p className="text-sm text-destructive mt-1">{errors.categories.message}</p>}
                         
                         {renderMultiSelectAccordion("responsibles", "Responsáveis", availableResponsibles.map(r => ({id: r, title: r})))}
                          {errors.responsibles && <p className="text-sm text-destructive mt-1">{errors.responsibles.message}</p>}
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-4 pt-4">
                         <div>
                             <Label>Probabilidade</Label>
                             <Controller
@@ -312,14 +317,14 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
                         </div>
                       </div>
                         
-                        {renderMultiSelectAccordion("actionPlans", "Planos de Ação", actionPlans)}
-                        {renderMultiSelectAccordion("contingencyPlans", "Planos de Contingência", contingencyPlans)}
+                        {renderMultiSelectAccordion("actionPlans", "Planos de Ação Associados", actionPlans)}
+                        {renderMultiSelectAccordion("contingencyPlans", "Planos de Contingência Associados", contingencyPlans)}
                     </div>
                 )}
             </div>
         </ScrollArea>
 
-        <DialogFooter className={cn("flex-shrink-0 pt-4", step === 2 && "justify-between")}>
+        <DialogFooter className={cn("flex-shrink-0 pt-4 border-t", step === 2 ? "justify-between" : "justify-end")}>
             {step === 1 && (
                 <>
                     <DialogClose asChild>

@@ -21,12 +21,12 @@ export function TermTooltip({ term, explanation, children }: TermTooltipProps) {
     <TooltipProvider delayDuration={100}>
       <Tooltip>
         <TooltipTrigger asChild>
-            <span className="text-primary cursor-help">
+            <span className="text-primary cursor-help font-semibold">
                 {children}
             </span>
         </TooltipTrigger>
-        <TooltipContent className={cn("max-w-xs text-center bg-yellow-100/90 text-yellow-900 border-yellow-200 text-sm")} side="top">
-          <p className="font-bold">{term}</p>
+        <TooltipContent className={cn("max-w-xs text-center bg-background border-primary text-foreground")} side="top">
+          <p className="font-bold text-primary">{term}</p>
           <p>{explanation}</p>
         </TooltipContent>
       </Tooltip>
