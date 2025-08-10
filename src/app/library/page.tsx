@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
@@ -36,7 +37,7 @@ function AssessmentsContent() {
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
-                <CardDescription>
+                <CardDescription className="font-semibold">
                     Visualize e compare os resultados das autoavaliações de maturidade em gestão de riscos.
                 </CardDescription>
                 <Button onClick={() => router.push('/assessment')}>
@@ -55,10 +56,10 @@ function AssessmentsContent() {
                         <div className="flex flex-col md:flex-row md:items-center justify-between w-full pr-4">
                             <div className='text-left'>
                                 <p>Avaliação de {assessment.date}</p>
-                                <p className="text-sm font-normal text-muted-foreground">Realizada por: {assessment.user}</p>
+                                <p className="text-sm font-normal text-foreground font-semibold">Realizada por: {assessment.user}</p>
                             </div>
                             <div className="flex items-center gap-4 mt-2 md:mt-0">
-                                <span className="text-base font-medium text-muted-foreground">Maturidade Geral:</span>
+                                <span className="text-base font-medium text-foreground">Maturidade Geral:</span>
                                 <Badge className={`text-base ${overallMaturity.color}`}>{overallMaturity.label}</Badge>
                             </div>
                         </div>

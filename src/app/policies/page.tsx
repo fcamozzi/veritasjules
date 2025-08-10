@@ -1,3 +1,4 @@
+
 import { File, MoreHorizontal, PlusCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -86,7 +87,7 @@ export default function PoliciesPage() {
                         (Bluebook)
                     </TermTooltip>
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="font-semibold">
                     Gerencie políticas, procedimentos e templates da sua organização.
                 </CardDescription>
             </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Badge } from "@/components/ui/badge";
@@ -61,7 +62,7 @@ export default function TrashPage() {
     <Card>
         <CardHeader>
             <CardTitle>Lixeira ({trashedRisks.length})</CardTitle>
-            <CardDescription>
+            <CardDescription className="font-semibold">
             Riscos excluídos que podem ser restaurados ou removidos permanentemente.
             </CardDescription>
         </CardHeader>
@@ -122,7 +123,7 @@ export default function TrashPage() {
                                         <AlertTriangle className="inline-block h-5 w-5 mr-2 text-destructive" />
                                         Tem certeza absoluta?
                                         </AlertDialogTitle>
-                                        <AlertDialogDescription>
+                                        <AlertDialogDescription className="font-semibold">
                                         Esta ação não pode ser desfeita. Isso excluirá permanentemente o risco
                                             <strong className="text-foreground"> {risk.name} </strong>
                                             e removerá seus dados de nossos servidores.
@@ -147,7 +148,7 @@ export default function TrashPage() {
                     </TableBody>
                 </Table>
               ) : (
-                <div className="text-center p-8 text-muted-foreground flex flex-col items-center gap-4">
+                <div className="text-center p-8 text-foreground font-semibold flex flex-col items-center gap-4">
                     <Trash2 className="h-16 w-16 text-muted-foreground/50" />
                     <p>A lixeira está vazia.</p>
                 </div>

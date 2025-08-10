@@ -151,7 +151,7 @@ export default function ActionPlansPage() {
         <div className="flex items-center justify-between">
             <div>
                 <CardTitle>Planos de Ação e Contingência</CardTitle>
-                <CardDescription>
+                <CardDescription className="font-semibold">
                     Gerencie todos os planos para mitigar riscos e lidar com incidentes.
                 </CardDescription>
             </div>

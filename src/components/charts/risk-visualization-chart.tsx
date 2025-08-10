@@ -61,7 +61,7 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
     <Card>
         <CardHeader>
           <CardTitle>Visualização de Riscos - Gráfico de Colunas</CardTitle>
-          <CardDescription>
+          <CardDescription className="font-semibold">
             Cada coluna representa um risco da tabela, com a altura e cor indicando seu nível.
           </CardDescription>
         </CardHeader>

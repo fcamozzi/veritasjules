@@ -82,7 +82,7 @@ export default function RisksPage() {
         <CardHeader className="flex flex-row items-center justify-between">
            <div>
             <CardTitle>Riscos Identificados ({activeRisks.length})</CardTitle>
-            <CardDescription>
+            <CardDescription className="font-semibold">
               Matriz de riscos para identificação, análise e tratamento de ameaças.
             </CardDescription>
           </div>
@@ -193,7 +193,7 @@ export default function RisksPage() {
                 </TableBody>
               </Table>
               ) : (
-                <div className="text-center p-8 text-muted-foreground">
+                <div className="text-center p-8 text-foreground font-semibold">
                     <p>Nenhum risco ativo no momento.</p>
                 </div>
             )}

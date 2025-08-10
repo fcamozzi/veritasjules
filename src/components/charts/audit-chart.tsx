@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Line, LineChart, CartesianGrid, XAxis, Tooltip, Legend, ResponsiveContainer } from "recharts"
@@ -45,7 +46,7 @@ export function AuditChart() {
     <Card>
       <CardHeader>
         <CardTitle>Resultados de Auditoria</CardTitle>
-        <CardDescription>Evolução de não conformidades, observações e ações corretivas por trimestre.</CardDescription>
+        <CardDescription className="font-semibold">Evolução de não conformidades, observações e ações corretivas por trimestre.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[300px] w-full">

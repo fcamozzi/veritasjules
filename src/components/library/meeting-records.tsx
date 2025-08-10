@@ -1,3 +1,4 @@
+
 "use client";
 
 import { File, MoreHorizontal, Upload, Search } from "lucide-react";
@@ -28,7 +29,7 @@ export function MeetingRecords() {
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
-                 <CardDescription>
+                 <CardDescription className="font-semibold">
                     Centralize e gerencie as atas e registros de todas as reuniões de compliance.
                 </CardDescription>
                  <div className="flex items-center gap-2">

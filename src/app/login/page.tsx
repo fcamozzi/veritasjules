@@ -73,12 +73,12 @@ export default function LoginPage() {
                 <ShieldCheck className="h-12 w-12" />
                 VERITAS<sup className="text-2xl -top-3">™</sup>
             </h1>
-            <p className="text-muted-foreground mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
+            <p className="text-foreground font-semibold mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
       <Card className="w-full max-w-sm shadow-lg bg-card backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Acesse sua Conta</CardTitle>
-          <CardDescription>
+          <CardDescription className="font-semibold">
             Insira suas credenciais para continuar.
           </CardDescription>
         </CardHeader>
@@ -133,7 +133,7 @@ export default function LoginPage() {
                   <span className="w-full border-t"></span>
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card px-2 text-muted-foreground">Ou continue com</span>
+                  <span className="bg-card px-2 text-foreground font-semibold">Ou continue com</span>
               </div>
             </div>
 
@@ -159,7 +159,7 @@ export default function LoginPage() {
               </a>
             </div>
         </CardContent>
-        <CardFooter className="flex flex-col items-center justify-center text-xs text-muted-foreground pt-4">
+        <CardFooter className="flex flex-col items-center justify-center text-xs text-foreground font-semibold pt-4">
             <p>Uma Aplicação VERITAS<sup className="text-xxs -top-1">™</sup></p>
             <p>Est. 2025</p>
         </CardFooter>

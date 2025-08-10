@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Pie, PieChart, Tooltip } from "recharts"
@@ -43,7 +44,7 @@ export function TrainingChart() {
     <Card className="flex flex-col">
       <CardHeader>
         <CardTitle>Progresso de Treinamentos</CardTitle>
-        <CardDescription>Distribuição por status</CardDescription>
+        <CardDescription className="font-semibold">Distribuição por status</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer

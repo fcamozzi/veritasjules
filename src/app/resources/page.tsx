@@ -1,3 +1,4 @@
+
 import { Book, Download, FileText, Search, Upload, Video } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ export default function ResourcesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Base de Conhecimento</h1>
-          <p className="text-muted-foreground">
+          <p className="text-foreground font-semibold">
             Acesse documentos, vídeos e normas para fortalecer seu programa de compliance.
           </p>
         </div>
@@ -51,7 +52,7 @@ export default function ResourcesPage() {
                 </div>
                 <div>
                     <CardTitle>{resource.title}</CardTitle>
-                    <CardDescription className="line-clamp-2">{resource.description}</CardDescription>
+                    <CardDescription className="line-clamp-2 font-semibold">{resource.description}</CardDescription>
                 </div>
             </CardHeader>
             <CardContent className="flex-grow">

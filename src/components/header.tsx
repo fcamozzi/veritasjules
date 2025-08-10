@@ -143,7 +143,7 @@ export function AppHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-4 px-2.5 text-foreground hover:text-foreground"
               >
                 <item.icon className="h-5 w-5 text-secondary" />
                 {item.label}
@@ -154,7 +154,7 @@ export function AppHeader() {
       </Sheet>
       <BreadcrumbNav />
       <div className="relative ml-auto flex-1 md:grow-0">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-foreground" />
         <Input
           type="search"
           placeholder="Pesquisar..."
