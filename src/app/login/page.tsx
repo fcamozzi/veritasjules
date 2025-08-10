@@ -70,7 +70,7 @@ export default function LoginPage() {
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen p-4">
       <Image
-        src="https://c7.alamy.com/comp/TD0B75/compliance-diagram-with-icons-business-concept-on-abstract-background-TD0B75.jpg"
+        src="https://mcdn.wallpapersafari.com/medium/29/25/ByNGVq.jpg"
         alt="Background"
         layout="fill"
         objectFit="cover"

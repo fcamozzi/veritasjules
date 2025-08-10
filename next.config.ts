@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         hostname: 'c7.alamy.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'mcdn.wallpapersafari.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
