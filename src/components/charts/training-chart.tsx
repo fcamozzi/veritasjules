@@ -13,6 +13,8 @@ import {
 import {
   ChartContainer,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 
 const chartData = [
@@ -54,7 +56,7 @@ export function TrainingChart() {
           <PieChart>
             <Tooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              content={<ChartTooltipContent hideLabel nameKey="status"/>}
             />
             <Pie
               data={chartData}
@@ -62,6 +64,10 @@ export function TrainingChart() {
               nameKey="status"
               innerRadius={60}
               strokeWidth={5}
+            />
+             <ChartLegend
+              content={<ChartLegendContent nameKey="status" />}
+              className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
             />
           </PieChart>
         </ChartContainer>
