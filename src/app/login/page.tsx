@@ -99,7 +99,7 @@ export default function LoginPage() {
             <div className="grid gap-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password">Senha</Label>
-                <a href="#" className="text-sm text-primary hover:underline">
+                <a href="#" className="text-sm text-primary hover:underline transition-colors">
                   Esqueceu sua senha?
                 </a>
               </div>
@@ -154,7 +154,7 @@ export default function LoginPage() {
 
             <div className="mt-4 text-center text-sm">
               Não tem uma conta?{' '}
-              <a href="#" className="text-primary hover:underline font-semibold">
+              <a href="#" className="text-primary hover:underline font-semibold transition-colors">
                 Cadastre-se aqui!
               </a>
             </div>
