@@ -135,8 +135,7 @@ export default function LoginPage() {
             <Button type="submit" className="w-full mt-2 rounded-lg" disabled={loading}>
               {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Entrar'}
             </Button>
-          </form>
-           <div className="relative my-4">
+             <div className="relative my-4">
               <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t"></span>
               </div>
@@ -144,7 +143,7 @@ export default function LoginPage() {
                   <span className="px-2 text-foreground">Ou continue com</span>
               </div>
             </div>
-
+          </form>
             <div className="grid grid-cols-2 gap-2">
                 <Button variant="outline" className="w-full justify-center gap-2 text-gray-700 bg-white hover:bg-gray-50 border-gray-300">
                     <GoogleIcon /> Google
