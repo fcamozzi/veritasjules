@@ -39,7 +39,7 @@ export function PillarsChart() {
     <Card>
       <CardHeader>
         <CardTitle>Pilares de Governança</CardTitle>
-        <CardDescription className="font-semibold">Status de implementação</CardDescription>
+        <CardDescription>Status de implementação</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[200px] w-full">

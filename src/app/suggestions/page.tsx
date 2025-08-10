@@ -84,7 +84,7 @@ export default function SuggestionsPage() {
         <Card className="w-full max-w-3xl">
           <CardHeader>
             <CardTitle>Sugerir Melhores Práticas</CardTitle>
-            <CardDescription className="font-semibold">
+            <CardDescription>
               Descreva um problema de compliance e a IA irá sugerir e classificar as melhores práticas e políticas para lidar com ele.
             </CardDescription>
           </CardHeader>
@@ -103,7 +103,7 @@ export default function SuggestionsPage() {
               <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
                 <p className="text-lg font-semibold">Buscando as melhores práticas...</p>
-                <p className="text-sm text-foreground font-semibold">Isso pode levar alguns instantes.</p>
+                <p className="text-sm text-foreground">Isso pode levar alguns instantes.</p>
               </div>
             )}
             {suggestions && (
@@ -129,7 +129,7 @@ export default function SuggestionsPage() {
                 <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
                     <Lightbulb className="h-12 w-12 text-muted-foreground mb-4" />
                     <p className="text-lg font-semibold">Aguardando seu problema</p>
-                    <p className="text-sm text-foreground font-semibold">Descreva a situação para receber sugestões personalizadas.</p>
+                    <p className="text-sm text-foreground">Descreva a situação para receber sugestões personalizadas.</p>
                 </div>
             )}
           </CardContent>

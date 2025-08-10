@@ -122,7 +122,7 @@ export default function AssessmentPage() {
     <Card>
       <CardHeader>
         <CardTitle>Autoavaliação de Maturidade em Gestão de Riscos</CardTitle>
-        <CardDescription className="font-semibold">
+        <CardDescription>
           Avalie o nível de maturidade dos processos de GRC da sua organização.
         </CardDescription>
       </CardHeader>
@@ -148,7 +148,7 @@ export default function AssessmentPage() {
              <Alert>
                 <Info className="h-4 w-4" />
                 <AlertTitle>Seja Honesto em Suas Respostas</AlertTitle>
-                <AlertDescription className="font-semibold">
+                <AlertDescription>
                     Para que a avaliação gere um resultado preciso e útil, é fundamental que suas respostas reflitam a realidade atual dos processos da sua empresa.
                 </AlertDescription>
             </Alert>
@@ -159,7 +159,7 @@ export default function AssessmentPage() {
                 <AlertDescription>
                     <ul className="list-none space-y-1 mt-2">
                         {maturityLevelDescriptions.map((desc, index) => (
-                            <li key={index} className="text-foreground text-xs font-semibold">{desc}</li>
+                            <li key={index} className="text-foreground text-xs">{desc}</li>
                         ))}
                     </ul>
                 </AlertDescription>

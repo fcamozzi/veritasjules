@@ -46,7 +46,7 @@ export function AuditChart() {
     <Card>
       <CardHeader>
         <CardTitle>Resultados de Auditoria</CardTitle>
-        <CardDescription className="font-semibold">Evolução de não conformidades, observações e ações corretivas por trimestre.</CardDescription>
+        <CardDescription>Evolução de não conformidades, observações e ações corretivas por trimestre.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[300px] w-full">

@@ -87,7 +87,7 @@ export default function PoliciesPage() {
                         (Bluebook)
                     </TermTooltip>
                 </CardTitle>
-                <CardDescription className="font-semibold">
+                <CardDescription>
                     Gerencie políticas, procedimentos e templates da sua organização.
                 </CardDescription>
             </div>

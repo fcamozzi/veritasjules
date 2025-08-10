@@ -77,7 +77,7 @@ export default function AnalysisPage() {
         <Card className="w-full max-w-3xl">
           <CardHeader>
             <CardTitle>Análise de Inconsistências</CardTitle>
-            <CardDescription className="font-semibold">
+            <CardDescription>
               Utilize IA para analisar a Matriz de Risco e gerar um relatório automático de inconsistências com sugestões de correção.
             </CardDescription>
           </CardHeader>
@@ -86,7 +86,7 @@ export default function AnalysisPage() {
               <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
                 <p className="text-lg font-semibold">Analisando dados...</p>
-                <p className="text-sm text-foreground font-semibold">Isso pode levar alguns instantes.</p>
+                <p className="text-sm text-foreground">Isso pode levar alguns instantes.</p>
               </div>
             ) : parsedReport ? (
               <div className="p-4 bg-muted/50 rounded-md space-y-6">
@@ -112,7 +112,7 @@ export default function AnalysisPage() {
                  <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
                     <BrainCircuit className="h-12 w-12 text-muted-foreground mb-4" />
                     <p className="text-lg font-semibold">Pronto para analisar</p>
-                    <p className="text-sm text-foreground font-semibold">Clique no botão abaixo para iniciar a análise com IA.</p>
+                    <p className="text-sm text-foreground">Clique no botão abaixo para iniciar a análise com IA.</p>
                 </div>
             )}
           </CardContent>

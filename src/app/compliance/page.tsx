@@ -55,9 +55,9 @@ export default function CompliancePillarsPage() {
       <Card>
         <CardHeader>
           <CardTitle>O Que é Compliance?</CardTitle>
-          <CardDescription className="font-semibold">Entenda a origem, a finalidade e as vantagens de um programa de governança e conformidade.</CardDescription>
+          <CardDescription>Entenda a origem, a finalidade e as vantagens de um programa de governança e conformidade.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-foreground font-semibold">
+        <CardContent className="space-y-4 text-foreground">
           <p>
             A palavra "Compliance" vem do verbo em inglês "to comply", que significa agir de acordo com uma regra, uma instrução ou um comando. No mundo corporativo, <strong className="text-foreground">Compliance é o conjunto de disciplinas para fazer cumprir as normas</strong> legais e regulamentares, as políticas e as diretrizes estabelecidas para o negócio, bem como evitar, detectar e tratar quaisquer desvios ou inconformidades que possam ocorrer.
           </p>
@@ -88,7 +88,7 @@ export default function CompliancePillarsPage() {
             ].map((benefit, index) => (
               <li key={index} className="flex items-start">
                 {benefit.icon}
-                <span className="text-foreground font-semibold">{benefit.text}</span>
+                <span className="text-foreground">{benefit.text}</span>
               </li>
             ))}
           </ul>
@@ -98,7 +98,7 @@ export default function CompliancePillarsPage() {
       <Card>
         <CardHeader>
           <CardTitle>Os Pilares de um Programa de Compliance Efetivo</CardTitle>
-          <CardDescription className="font-semibold">Um programa robusto se sustenta em pilares interconectados que criam uma cultura de integridade.</CardDescription>
+          <CardDescription>Um programa robusto se sustenta em pilares interconectados que criam uma cultura de integridade.</CardDescription>
         </CardHeader>
         <CardContent>
            <Accordion type="single" collapsible className="w-full">
@@ -110,7 +110,7 @@ export default function CompliancePillarsPage() {
                     <span className="font-semibold">{pillar.title}</span>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-foreground font-semibold pl-14 text-sm">
+                <AccordionContent className="text-foreground pl-14 text-sm">
                   {pillar.content}
                 </AccordionContent>
               </AccordionItem>

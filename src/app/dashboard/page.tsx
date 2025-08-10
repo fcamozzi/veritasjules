@@ -17,7 +17,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">5</div>
-            <p className="text-xs text-foreground font-semibold">Riscos de alto impacto e probabilidade</p>
+            <p className="text-xs text-foreground">Riscos de alto impacto e probabilidade</p>
           </CardContent>
         </Card>
         <Card>
@@ -27,7 +27,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">42</div>
-            <p className="text-xs text-foreground font-semibold">+3 em relação ao mês passado</p>
+            <p className="text-xs text-foreground">+3 em relação ao mês passado</p>
           </CardContent>
         </Card>
         <Card>
@@ -37,7 +37,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">87%</div>
-            <p className="text-xs text-foreground font-semibold">Meta de 95% para o Q2</p>
+            <p className="text-xs text-foreground">Meta de 95% para o Q2</p>
           </CardContent>
         </Card>
         <Card>
@@ -52,7 +52,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">3</div>
-            <p className="text-xs text-foreground font-semibold">Indicadores fora da tolerância definida</p>
+            <p className="text-xs text-foreground">Indicadores fora da tolerância definida</p>
           </CardContent>
         </Card>
       </div>
