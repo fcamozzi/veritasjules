@@ -104,7 +104,7 @@ export const mockAssessmentPillars: AssessmentPillar[] = [
       { id: 'q2', question: 'Existe uma política de gestão de riscos formalizada, aprovada e comunicada?' },
       { id: 'q3', question: 'O apetite a risco da organização está definido e alinhado com a estratégia de negócios?' },
       { id: 'q13', question: 'O programa de compliance possui um responsável (ex: Conselheiro de Compliance) com autonomia e recursos adequados?' },
-      { id: 'q14', question: 'As métricas de desempenho de [[GRC|Governança, Risco e Compliance]] ([[KPIs|Key Performance Indicators]] e [[KRIs|Key Risk Indicators]]) são reportadas e analisadas criticamente pela alta gestão?' },
+      { id: 'q14', question: 'As métricas de desempenho de [[GRC (Governança, Risco e Compliance)|GRC é uma abordagem estruturada para alinhar TI com objetivos de negócio, gerenciando riscos e atendendo a requisitos de conformidade.]] ([[KPIs|Key Performance Indicators]] e [[KRIs|Key Risk Indicators]]) são reportadas e analisadas criticamente pela alta gestão?' },
     ],
   },
   {
