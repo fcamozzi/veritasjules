@@ -21,7 +21,7 @@ import {
   Landmark,
   Archive,
 } from "lucide-react";
-import { signOut } from 'firebase/auth';
+import { signOut } from '@/firebase/config';
 import { auth } from '@/firebase/config';
 
 import {

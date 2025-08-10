@@ -33,6 +33,11 @@ export const signInWithEmailAndPassword = (auth: any, email: string, password: s
     });
 };
 
+export const signOut = (auth: any): Promise<void> => {
+    console.log("Mock signOut called");
+    return Promise.resolve();
+};
+
 
 // Initialize Analytics if running in the browser
 if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
