@@ -21,7 +21,7 @@ export function TermTooltip({ term, explanation, children }: TermTooltipProps) {
     <TooltipProvider delayDuration={100}>
       <Tooltip>
         <TooltipTrigger asChild>
-            <span className="text-primary cursor-help underline decoration-dotted">
+            <span className="text-primary cursor-help">
                 {children}
             </span>
         </TooltipTrigger>
