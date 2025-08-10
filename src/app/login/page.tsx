@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { signInWithEmailAndPassword } from '@/firebase/config';
 import { auth } from '@/firebase/config';
 import { Button } from '@/components/ui/button';
@@ -67,13 +68,20 @@ export default function LoginPage() {
   };
   
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
-        <div className="text-center mb-8">
-            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center justify-center gap-3">
+    <div className="relative flex flex-col items-center justify-center min-h-screen p-4">
+      <Image
+        src="https://i0.wp.com/www.mgcholding.com.br/wp-content/uploads/2024/01/compliance.webp?w=750&ssl=1"
+        alt="Background"
+        layout="fill"
+        objectFit="cover"
+        className="-z-10 filter brightness-50"
+      />
+      <div className="z-10 text-center mb-8">
+            <h1 className="text-5xl font-bold text-white tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12 text-primary" />
                 <span className="text-primary">VERITAS</span><sup className="text-2xl -top-3 text-primary">™</sup>
             </h1>
-            <p className="text-foreground mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
+            <p className="text-white mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
       <Card className="w-full max-w-sm shadow-lg bg-card backdrop-blur-sm">
         <CardHeader>
@@ -167,3 +175,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    
