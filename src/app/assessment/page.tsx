@@ -17,7 +17,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const maturityLevels = [
   { value: 0, label: 'Inexistente' },
-  { value: 1, label: 'Inicial/Ad Hoc' },
+  { value: 1, label: 'Inicial' },
   { value: 2, label: 'Desenvolvendo' },
   { value: 3, label: 'Definido' },
   { value: 4, label: 'Gerenciado' },
