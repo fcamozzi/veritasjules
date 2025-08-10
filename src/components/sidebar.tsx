@@ -71,7 +71,7 @@ export function AppSidebar() {
   };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
+    <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r border-gray-200 bg-gradient-to-b from-gray-100 to-blue-100 sm:flex dark:from-gray-800 dark:to-blue-900 dark:border-gray-700">
       <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
         <Link
           href="/dashboard"
