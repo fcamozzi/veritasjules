@@ -75,13 +75,13 @@ export default function LoginPage() {
 
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-blue-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4">
-        <div className="text-center mb-8 absolute top-10">
-            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center gap-3">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-blue-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4">
+        <div className="text-center mb-8">
+            <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12" />
                 VERITAS<sup className="text-2xl -top-3">™</sup>
             </h1>
-            <p className="text-muted-foreground mt-2">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
+            <p className="text-muted-foreground mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader>
@@ -168,5 +168,4 @@ export default function LoginPage() {
   );
 }
 
-
-
+    
