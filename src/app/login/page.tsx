@@ -75,7 +75,7 @@ export default function LoginPage() {
             </h1>
             <p className="text-muted-foreground mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
-      <Card className="w-full max-w-sm shadow-lg bg-card/80 backdrop-blur-sm">
+      <Card className="w-full max-w-sm shadow-lg bg-card backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Acesse sua Conta</CardTitle>
           <CardDescription>
@@ -133,7 +133,7 @@ export default function LoginPage() {
                   <span className="w-full border-t"></span>
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card/80 px-2 text-muted-foreground">Ou continue com</span>
+                  <span className="bg-card px-2 text-muted-foreground">Ou continue com</span>
               </div>
             </div>
 
