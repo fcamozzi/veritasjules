@@ -66,54 +66,56 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <ResponsiveContainer width="100%" height={350}>
-              <BarChart 
-                accessibilityLayer 
-                data={chartData}
-                margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
-              >
-                <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                <XAxis
-                  dataKey="id"
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={8}
-                />
-                <YAxis
-                  dataKey="levelValue"
-                  type="number"
-                  domain={[0, 4]}
-                  ticks={[1, 2, 3, 4]}
-                  tickFormatter={(value) => valueToLabel[value]}
-                  tickLine={false}
-                  axisLine={false}
-                  width={80}
-                />
-                <Tooltip
-                  cursor={{ fill: 'hsl(var(--muted))' }}
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      return (
-                        <div className="p-2 bg-background border rounded-md shadow-md">
-                           <p className="font-bold">{`${payload[0].payload.id}: ${payload[0].payload.name}`}</p>
-                           <p className="text-sm" style={{color: payload[0].payload.color}}>
-                            Nível: 
-                            <span className="font-bold"> {payload[0].payload.level}</span>
-                           </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Legend content={<CustomLegend />} />
-                <Bar dataKey="levelValue" radius={[4, 4, 0, 0]}>
-                    {chartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            <div className="overflow-x-auto min-w-[600px]">
+                <ResponsiveContainer width="100%" height={350}>
+                <BarChart 
+                    accessibilityLayer 
+                    data={chartData}
+                    margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                >
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis
+                    dataKey="id"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    />
+                    <YAxis
+                    dataKey="levelValue"
+                    type="number"
+                    domain={[0, 4]}
+                    ticks={[1, 2, 3, 4]}
+                    tickFormatter={(value) => valueToLabel[value]}
+                    tickLine={false}
+                    axisLine={false}
+                    width={80}
+                    />
+                    <Tooltip
+                    cursor={{ fill: 'hsl(var(--muted))' }}
+                    content={({ active, payload }) => {
+                        if (active && payload && payload.length) {
+                        return (
+                            <div className="p-2 bg-background border rounded-md shadow-md">
+                            <p className="font-bold">{`${payload[0].payload.id}: ${payload[0].payload.name}`}</p>
+                            <p className="text-sm" style={{color: payload[0].payload.color}}>
+                                Nível: 
+                                <span className="font-bold"> {payload[0].payload.level}</span>
+                            </p>
+                            </div>
+                        );
+                        }
+                        return null;
+                    }}
+                    />
+                    <Legend content={<CustomLegend />} />
+                    <Bar dataKey="levelValue" radius={[4, 4, 0, 0]}>
+                        {chartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                    </Bar>
+                </BarChart>
+                </ResponsiveContainer>
+            </div>
         </CardContent>
       </Card>
   )
