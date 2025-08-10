@@ -79,7 +79,7 @@ export default function CompliancePillarsPage() {
             {[
               { text: "Proteção da Reputação e da Marca.", icon: <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
               { text: "Redução de multas em caso de violações (conforme a Lei Anticorrupção brasileira - Lei nº 12.846/2013, e legislações internacionais como o FCPA americano e o UK Bribery Act).", icon: <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
-              { text: "Decisões do STJ e TCU já consideram programas de compliance como critério para atenuação de sanções e avaliação da boa-fé corporativa.", icon: <Gavel className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
+              { text: "Decisões do STJ, TCU e TCE/GO já consideram programas de compliance como critério para atenuação de sanções e avaliação da boa-fé corporativa.", icon: <Gavel className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
               { text: "Aumento da Vantagem Competitiva e Sustentabilidade do Negócio.", icon: <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
               { text: "Prevenção de Perdas Financeiras e Sanções Legais.", icon: <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
               { text: "Melhora da Eficiência Operacional e Tomada de Decisão.", icon: <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" /> },
