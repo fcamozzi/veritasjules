@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle, AlertTriangle, Info, ArrowLeft, ArrowRight } from 'lucide-react';
+import { CheckCircle, AlertTriangle, Info, ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { TermTooltip } from '@/components/term-tooltip';
@@ -22,6 +22,15 @@ const maturityLevels = [
   { value: 3, label: 'Definido' },
   { value: 4, label: 'Gerenciado' },
   { value: 5, label: 'Otimizado' },
+];
+
+const maturityLevelDescriptions = [
+    "0 - Inexistente: O processo não existe, não é executado ou não há evidências.",
+    "1 - Inicial: O processo é reativo, informal e depende de indivíduos específicos.",
+    "2 - Desenvolvendo: O processo começa a ser documentado, mas ainda é inconsistente.",
+    "3 - Definido: O processo está padronizado e documentado em toda a organização.",
+    "4 - Gerenciado: O processo é monitorado com métricas quantitativas (KPIs).",
+    "5 - Otimizado: O processo é continuamente melhorado com base em dados e feedback."
 ];
 
 const renderQuestionText = (text: string) => {
@@ -143,6 +152,18 @@ export default function AssessmentPage() {
                     Para que a avaliação gere um resultado preciso e útil, é fundamental que suas respostas reflitam a realidade atual dos processos da sua empresa.
                 </AlertDescription>
             </Alert>
+
+             <Alert variant="default" className="bg-primary/5">
+                <HelpCircle className="h-4 w-4" />
+                <AlertTitle>Entenda os Níveis de Maturidade</AlertTitle>
+                <AlertDescription>
+                    <ul className="list-none space-y-1 mt-2">
+                        {maturityLevelDescriptions.map((desc, index) => (
+                            <li key={index} className="text-muted-foreground text-xs">{desc}</li>
+                        ))}
+                    </ul>
+                </AlertDescription>
+            </Alert>
             
             <div className="space-y-8">
                 <h2 className="text-2xl font-semibold text-center">{currentPillar.title}</h2>
@@ -195,4 +216,3 @@ export default function AssessmentPage() {
     </Card>
   );
 }
-
