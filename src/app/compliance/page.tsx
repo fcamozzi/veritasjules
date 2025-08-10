@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,42 +7,42 @@ import { CheckCircle, Landmark, ShieldCheck, Scale, Users, Megaphone, Search, Mi
 
 const pillars = [
   {
-    icon: <Target className="h-6 w-6 text-primary" />,
+    icon: <Target className="h-6 w-6 text-secondary" />,
     title: "Comprometimento da Alta Gestão (Tone at the Top)",
     content: "O sucesso de um programa de compliance começa no topo. A liderança deve demonstrar, por meio de ações e palavras, um compromisso inequívoco com a cultura de ética e integridade. Isso envolve alocar recursos adequados, participar ativamente das iniciativas e responsabilizar-se pelos resultados."
   },
   {
-    icon: <Scale className="h-6 w-6 text-primary" />,
+    icon: <Scale className="h-6 w-6 text-secondary" />,
     title: "Avaliação de Riscos (Risk Assessment)",
     content: "Nenhuma empresa é imune a riscos. Este pilar envolve a identificação, análise e avaliação periódica dos riscos de compliance específicos para a organização. Uma avaliação de riscos eficaz permite que a empresa priorize seus esforços e recursos nas áreas de maior vulnerabilidade."
   },
   {
-    icon: <ShieldCheck className="h-6 w-6 text-primary" />,
+    icon: <ShieldCheck className="h-6 w-6 text-secondary" />,
     title: "Código de Conduta e Políticas Internas",
     content: "Documentos claros e acessíveis que estabelecem as expectativas de comportamento para todos os colaboradores. O Código de Conduta serve como a constituição da empresa, enquanto as políticas detalham procedimentos específicos para áreas como anticorrupção, assédio e proteção de dados."
   },
     {
-    icon: <Users className="h-6 w-6 text-primary" />,
+    icon: <Users className="h-6 w-6 text-secondary" />,
     title: "Controles Internos",
     content: "São os mecanismos, regras e procedimentos implementados para garantir que as políticas sejam cumpridas e que os riscos sejam mitigados. Exemplos incluem alçadas de aprovação, segregação de funções e reconciliações financeiras. Eles são a aplicação prática das diretrizes de compliance."
   },
   {
-    icon: <Megaphone className="h-6 w-6 text-primary" />,
+    icon: <Megaphone className="h-6 w-6 text-secondary" />,
     title: "Treinamento e Comunicação",
     content: "Não basta ter regras; é preciso que todos as conheçam. Este pilar foca em educar continuamente os colaboradores sobre suas responsabilidades de compliance, as políticas da empresa e os riscos relevantes. A comunicação deve ser clara, constante e adaptada a diferentes públicos."
   },
   {
-    icon: <Search className="h-6 w-6 text-primary" />,
+    icon: <Search className="h-6 w-6 text-secondary" />,
     title: "Canais de Denúncia (Whistleblowing)",
     content: "Criação de canais seguros e confidenciais para que colaboradores e terceiros possam relatar suspeitas de irregularidades sem medo de retaliação. A existência e a confiança nesses canais são vitais para a detecção precoce de problemas."
   },
    {
-    icon: <Microscope className="h-6 w-6 text-primary" />,
+    icon: <Microscope className="h-6 w-6 text-secondary" />,
     title: "Monitoramento e Auditoria",
     content: "Verificação contínua para garantir que o programa de compliance está funcionando como esperado. Isso inclui auditorias internas, monitoramento de transações e análise de dados para identificar desvios e oportunidades de melhoria."
   },
   {
-    icon: <Handshake className="h-6 w-6 text-primary" />,
+    icon: <Handshake className="h-6 w-6 text-secondary" />,
     title: "Due Diligence de Terceiros",
     content: "A responsabilidade de uma empresa se estende à sua cadeia de valor. Este pilar consiste em investigar a integridade e a reputação de parceiros de negócios, fornecedores e outros terceiros antes de iniciar um relacionamento, mitigando riscos de corrupção e outras violações."
   },
@@ -69,7 +70,7 @@ export default function CompliancePillarsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Landmark />
+            <Landmark className="text-secondary" />
             Principais Benefícios do Compliance
           </CardTitle>
         </CardHeader>
@@ -86,7 +87,7 @@ export default function CompliancePillarsPage() {
             ].map((benefit, index) => (
               <li key={index} className="flex items-start">
                 <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
-                <span>{benefit}</span>
+                <span className="text-muted-foreground">{benefit}</span>
               </li>
             ))}
           </ul>
