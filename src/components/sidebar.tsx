@@ -108,11 +108,8 @@ export function AppSidebar() {
                   href="#"
                   className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
                 >
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://placehold.co/40x40.png" alt="@usuário" data-ai-hint="profile picture" />
-                    <AvatarFallback>U</AvatarFallback>
-                  </Avatar>
-                  <span className="sr-only">Perfil</span>
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">Perfil</span>
                 </Link>
               </TooltipTrigger>
               <TooltipContent side="right">Perfil</TooltipContent>

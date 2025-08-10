@@ -168,10 +168,8 @@ export function AppHeader() {
             size="icon"
             className="overflow-hidden rounded-full"
           >
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://placehold.co/40x40.png" alt="@usuário" data-ai-hint="profile picture" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
+            <User className="h-5 w-5" />
+            <span className="sr-only">Toggle user menu</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
