@@ -92,7 +92,7 @@ export function AppSidebar() {
           href="/dashboard"
           className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
         >
-          <p className="transition-all group-hover:scale-110">V</p>
+          <p className="font-bold text-primary-foreground transition-all group-hover:scale-110">V</p>
           <span className="sr-only">VERITAS</span>
         </Link>
         <TooltipProvider>

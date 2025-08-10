@@ -136,7 +136,7 @@ export function AppHeader() {
               href="/dashboard"
               className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
             >
-              <p className="transition-all group-hover:scale-110">V</p>
+              <p className="font-bold text-primary-foreground transition-all group-hover:scale-110">V</p>
               <span className="sr-only">VERITAS</span>
             </Link>
             {navItems.map((item) => (
