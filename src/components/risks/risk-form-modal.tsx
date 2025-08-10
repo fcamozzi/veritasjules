@@ -30,7 +30,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { Checkbox } from '../ui/checkbox';
 import { mockActionPlans } from '@/lib/mock-data';
-import { ScrollArea } from '../ui/scroll-area';
 
 const probabilityLevels = [
   { level: 1, label: 'Raro' },
@@ -197,106 +196,104 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[625px] max-h-[90vh] flex flex-col">
+      <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
           <DialogTitle>{risk ? 'Editar Risco' : 'Adicionar Novo Risco'}</DialogTitle>
         </DialogHeader>
-        <ScrollArea className="pr-4 -mr-4">
-            <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 py-4 pr-2">
-                <div>
-                  <Label htmlFor="name">Nome do Risco</Label>
-                  <Controller
-                    name="name"
+        <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 py-4">
+            <div>
+              <Label htmlFor="name">Nome do Risco</Label>
+              <Controller
+                name="name"
+                control={control}
+                render={({ field }) => (
+                  <Textarea id="name" {...field} className="mt-1" placeholder="Descreva o risco..." />
+                )}
+              />
+              {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
+            </div>
+
+            <div>
+              <Label htmlFor="causes">Causas do Risco</Label>
+              <Controller
+                name="causes"
+                control={control}
+                render={({ field }) => (
+                  <Textarea
+                    id="causes"
+                    {...field}
+                    className="mt-1"
+                    placeholder="Narre as prováveis causas que podem desencadear o risco. (uma por linha)"
+                    rows={4}
+                  />
+                )}
+              />
+            </div>
+             <div>
+              <Label htmlFor="consequences">Consequências do Risco</Label>
+              <Controller
+                name="consequences"
+                control={control}
+                render={({ field }) => (
+                  <Textarea
+                    id="consequences"
+                    {...field}
+                    className="mt-1"
+                    placeholder="Narre as prováveis consequências caso o risco venha a ser materializado. (uma por linha)"
+                    rows={4}
+                  />
+                )}
+              />
+            </div>
+
+            {renderMultiSelectAccordion("categories", "Categorias", availableCategories.map(c => ({id: c, title: c})))}
+             {errors.categories && <p className="text-sm text-destructive mt-1">{errors.categories.message}</p>}
+            
+            {renderMultiSelectAccordion("responsibles", "Responsáveis", availableResponsibles.map(r => ({id: r, title: r})))}
+             {errors.responsibles && <p className="text-sm text-destructive mt-1">{errors.responsibles.message}</p>}
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+                <Label>Probabilidade</Label>
+                <Controller
+                    name="probabilityLevel"
                     control={control}
                     render={({ field }) => (
-                      <Textarea id="name" {...field} className="mt-1" placeholder="Descreva o risco..." />
+                        <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
+                            <SelectTrigger className="mt-1">
+                                <SelectValue placeholder="Selecione" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {probabilityLevels.map(p => <SelectItem key={p.level} value={String(p.level)}>{`${p.level} - ${p.label}`}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
                     )}
-                  />
-                  {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
-                </div>
-
-                <div>
-                  <Label htmlFor="causes">Causas do Risco</Label>
-                  <Controller
-                    name="causes"
+                />
+            </div>
+            <div>
+                <Label>Impacto</Label>
+                <Controller
+                    name="impactLevel"
                     control={control}
                     render={({ field }) => (
-                      <Textarea
-                        id="causes"
-                        {...field}
-                        className="mt-1"
-                        placeholder="Narre as prováveis causas que podem desencadear o risco. (uma por linha)"
-                        rows={4}
-                      />
+                        <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
+                            <SelectTrigger className="mt-1">
+                                <SelectValue placeholder="Selecione" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {impactLevels.map(i => <SelectItem key={i.level} value={String(i.level)}>{`${i.level} - ${i.label}`}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
                     )}
-                  />
-                </div>
-                 <div>
-                  <Label htmlFor="consequences">Consequências do Risco</Label>
-                  <Controller
-                    name="consequences"
-                    control={control}
-                    render={({ field }) => (
-                      <Textarea
-                        id="consequences"
-                        {...field}
-                        className="mt-1"
-                        placeholder="Narre as prováveis consequências caso o risco venha a ser materializado. (uma por linha)"
-                        rows={4}
-                      />
-                    )}
-                  />
-                </div>
+                />
+            </div>
+          </div>
+            
+            {renderMultiSelectAccordion("actionPlans", "Planos de Ação", actionPlans)}
+            {renderMultiSelectAccordion("contingencyPlans", "Planos de Contingência", contingencyPlans)}
+        </form>
 
-                {renderMultiSelectAccordion("categories", "Categorias", availableCategories.map(c => ({id: c, title: c})))}
-                 {errors.categories && <p className="text-sm text-destructive mt-1">{errors.categories.message}</p>}
-                
-                {renderMultiSelectAccordion("responsibles", "Responsáveis", availableResponsibles.map(r => ({id: r, title: r})))}
-                 {errors.responsibles && <p className="text-sm text-destructive mt-1">{errors.responsibles.message}</p>}
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                    <Label>Probabilidade</Label>
-                    <Controller
-                        name="probabilityLevel"
-                        control={control}
-                        render={({ field }) => (
-                            <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
-                                <SelectTrigger className="mt-1">
-                                    <SelectValue placeholder="Selecione" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {probabilityLevels.map(p => <SelectItem key={p.level} value={String(p.level)}>{`${p.level} - ${p.label}`}</SelectItem>)}
-                                </SelectContent>
-                            </Select>
-                        )}
-                    />
-                </div>
-                <div>
-                    <Label>Impacto</Label>
-                    <Controller
-                        name="impactLevel"
-                        control={control}
-                        render={({ field }) => (
-                            <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
-                                <SelectTrigger className="mt-1">
-                                    <SelectValue placeholder="Selecione" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {impactLevels.map(i => <SelectItem key={i.level} value={String(i.level)}>{`${i.level} - ${i.label}`}</SelectItem>)}
-                                </SelectContent>
-                            </Select>
-                        )}
-                    />
-                </div>
-              </div>
-                
-                {renderMultiSelectAccordion("actionPlans", "Planos de Ação", actionPlans)}
-                {renderMultiSelectAccordion("contingencyPlans", "Planos de Contingência", contingencyPlans)}
-            </form>
-        </ScrollArea>
-
-        <DialogFooter className="mt-auto pt-4">
+        <DialogFooter>
             <DialogClose asChild>
                 <Button type="button" variant="outline">Cancelar</Button>
             </DialogClose>
