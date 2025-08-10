@@ -10,10 +10,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle, AlertTriangle, Info } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
+import { CheckCircle, AlertTriangle, Info, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
 
 const maturityLevels = [
   { value: 0, label: 'Inexistente' },
@@ -21,17 +20,21 @@ const maturityLevels = [
   { value: 2, label: 'Desenvolvendo' },
   { value: 3, label: 'Definido' },
   { value: 4, label: 'Gerenciado' },
-  { value: 5, label: 'Otimizado' },
+  { value: 5, 'label': 'Otimizado' },
 ];
 
 export default function AssessmentPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [answers, setAnswers] = useState<AssessmentAnswers>({});
+  const [currentPillarIndex, setCurrentPillarIndex] = useState(0);
 
-  const totalQuestions = mockAssessmentPillars.reduce((acc, pillar) => acc + pillar.questions.length, 0);
-  const answeredQuestions = Object.keys(answers).length;
-  const progress = (answeredQuestions / totalQuestions) * 100;
+  const totalPillars = mockAssessmentPillars.length;
+  const currentPillar = mockAssessmentPillars[currentPillarIndex];
+  const questionsInCurrentPillar = currentPillar.questions.map(q => q.id);
+  
+  const answeredInCurrentPillar = questionsInCurrentPillar.filter(id => answers[id] !== undefined).length;
+  const isCurrentPillarComplete = answeredInCurrentPillar === questionsInCurrentPillar.length;
 
   const handleAnswerChange = (questionId: string, value: string) => {
     setAnswers((prev) => ({
@@ -40,8 +43,31 @@ export default function AssessmentPage() {
     }));
   };
 
+  const goToNextPillar = () => {
+    if (isCurrentPillarComplete) {
+      if (currentPillarIndex < totalPillars - 1) {
+        setCurrentPillarIndex(currentPillarIndex + 1);
+      }
+    } else {
+        toast({
+            variant: 'destructive',
+            title: 'Perguntas Pendentes',
+            description: 'Por favor, responda todas as perguntas deste pilar para avançar.',
+        });
+    }
+  };
+
+  const goToPreviousPillar = () => {
+    if (currentPillarIndex > 0) {
+      setCurrentPillarIndex(currentPillarIndex - 1);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const totalQuestions = mockAssessmentPillars.reduce((acc, pillar) => acc + pillar.questions.length, 0);
+    const answeredQuestions = Object.keys(answers).length;
+
     if (answeredQuestions < totalQuestions) {
       toast({
         variant: 'destructive',
@@ -51,8 +77,6 @@ export default function AssessmentPage() {
       return;
     }
     
-    // TODO: In a real app, save the answers to a database
-    // and then redirect to the results page.
     console.log('Assessment submitted:', answers);
     
     toast({
@@ -64,8 +88,6 @@ export default function AssessmentPage() {
             </Button>
         ),
     });
-
-    // For now, we just redirect to the library page.
     router.push('/library');
   };
 
@@ -78,67 +100,78 @@ export default function AssessmentPage() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-8">
-            <Alert>
+        <div className="space-y-8">
+            <div className="p-4 rounded-lg bg-muted/50">
+                <div className="flex justify-between items-center mb-2">
+                    <Label>Progresso dos Pilares</Label>
+                    <span className="text-sm font-medium text-primary">{currentPillarIndex + 1} de {totalPillars}</span>
+                </div>
+                 <div className="flex w-full h-2 rounded-full bg-muted overflow-hidden">
+                    {mockAssessmentPillars.map((_, index) => (
+                        <div key={index} className="flex-1">
+                            <div className={cn("h-full transition-colors", 
+                                index < currentPillarIndex ? 'bg-primary' : 
+                                index === currentPillarIndex ? 'bg-primary/50' : 'bg-muted'
+                            )}></div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+             <Alert>
                 <Info className="h-4 w-4" />
                 <AlertTitle>Seja Honesto em Suas Respostas</AlertTitle>
                 <AlertDescription>
                     Para que a avaliação gere um resultado preciso e útil, é fundamental que suas respostas reflitam a realidade atual dos processos da sua empresa.
                 </AlertDescription>
             </Alert>
-
-
-            <div className="space-y-2">
-                <div className="flex justify-between items-center mb-1">
-                    <Label>Progresso</Label>
-                    <span className="text-sm font-medium text-primary">{Math.round(progress)}%</span>
-                </div>
-                <Progress value={progress} />
-            </div>
-
-            <Accordion type="multiple" defaultValue={mockAssessmentPillars.map(p => p.id)} className="w-full">
-            {mockAssessmentPillars.map((pillar) => (
-              <AccordionItem value={pillar.id} key={pillar.id}>
-                 <AccordionTrigger className="text-lg font-semibold">{pillar.title}</AccordionTrigger>
-                 <AccordionContent>
-                    <div className="space-y-6 p-2">
-                        {pillar.questions.map((q) => (
-                        <div key={q.id}>
-                            <Label className="font-semibold text-base">{q.question}</Label>
+            
+            <div className="space-y-8">
+                <h2 className="text-2xl font-semibold text-center">{currentPillar.title}</h2>
+                <div className="space-y-8">
+                    {currentPillar.questions.map((q) => (
+                        <div key={q.id} className="p-4 border rounded-md">
+                            <Label className="font-semibold text-base leading-relaxed">{q.question}</Label>
                             <RadioGroup
-                            onValueChange={(value) => handleAnswerChange(q.id, value)}
-                            className="mt-3 flex flex-wrap gap-x-6 gap-y-3"
+                                onValueChange={(value) => handleAnswerChange(q.id, value)}
+                                value={String(answers[q.id] ?? '')}
+                                className="mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
                             >
-                            {maturityLevels.map((level) => (
-                                <div key={level.value} className="flex items-center space-x-2">
-                                <RadioGroupItem value={String(level.value)} id={`${q.id}-${level.value}`} />
-                                <Label htmlFor={`${q.id}-${level.value}`}>{level.label}</Label>
-                                </div>
-                            ))}
+                                {maturityLevels.map((level) => (
+                                    <div key={level.value}>
+                                        <RadioGroupItem value={String(level.value)} id={`${q.id}-${level.value}`} className="peer sr-only" />
+                                        <Label 
+                                            htmlFor={`${q.id}-${level.value}`}
+                                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                                        >
+                                            {level.label}
+                                        </Label>
+                                    </div>
+                                ))}
                             </RadioGroup>
                         </div>
-                        ))}
-                    </div>
-                 </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </form>
+                    ))}
+                </div>
+            </div>
+        </div>
       </CardContent>
-      <CardFooter className="flex justify-end">
-         <Button onClick={handleSubmit} size="lg">
-          {answeredQuestions < totalQuestions ? (
-            <>
-              <AlertTriangle className="mr-2 h-4 w-4" />
-              <span>Finalizar ({answeredQuestions}/{totalQuestions})</span>
-            </>
-          ) : (
-             <>
-              <CheckCircle className="mr-2 h-4 w-4" />
-              <span>Finalizar Avaliação</span>
-            </>
-          )}
-        </Button>
+      <CardFooter className="flex justify-between">
+         <Button variant="outline" onClick={goToPreviousPillar} disabled={currentPillarIndex === 0}>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Anterior
+         </Button>
+
+        {currentPillarIndex < totalPillars - 1 ? (
+             <Button onClick={goToNextPillar} disabled={!isCurrentPillarComplete}>
+                Próximo
+                <ArrowRight className="ml-2 h-4 w-4" />
+             </Button>
+        ) : (
+            <Button onClick={handleSubmit} disabled={!isCurrentPillarComplete}>
+                 <CheckCircle className="mr-2 h-4 w-4" />
+                Finalizar Avaliação
+            </Button>
+        )}
       </CardFooter>
     </Card>
   );
