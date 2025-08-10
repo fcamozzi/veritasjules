@@ -55,6 +55,8 @@ const contingencyPlans = mockActionPlans.filter(p => p.type === 'Contingência')
 
 const riskSchema = z.object({
   name: z.string().min(1, 'O nome do risco é obrigatório.'),
+  causes: z.string().optional(),
+  consequences: z.string().optional(),
   categories: z.array(z.string()).min(1, 'Selecione ao menos uma categoria.'),
   responsibles: z.array(z.string()).min(1, 'Selecione ao menos um responsável.'),
   probabilityLevel: z.coerce.number().min(1).max(5),
@@ -83,6 +85,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     resolver: zodResolver(riskSchema),
     defaultValues: {
       name: '',
+      causes: '',
+      consequences: '',
       categories: [],
       responsibles: [],
       probabilityLevel: 1,
@@ -96,6 +100,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     if (risk) {
       reset({
         name: risk.name,
+        causes: risk.causes.join('\n'),
+        consequences: risk.consequences.join('\n'),
         categories: risk.categories,
         responsibles: risk.responsibles,
         probabilityLevel: risk.probability.level,
@@ -106,6 +112,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
     } else {
       reset({
         name: '',
+        causes: '',
+        consequences: '',
         categories: [],
         responsibles: [],
         probabilityLevel: 1,
@@ -122,6 +130,8 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
 
     const riskPayload = {
       name: data.name,
+      causes: data.causes?.split('\n').filter(c => c.trim() !== '') || [],
+      consequences: data.consequences?.split('\n').filter(c => c.trim() !== '') || [],
       categories: data.categories,
       responsibles: data.responsibles,
       probability,
@@ -201,6 +211,41 @@ export function RiskFormModal({ risk, isOpen, onClose }: RiskFormModalProps) {
                 )}
               />
               {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
+            </div>
+
+             <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="causes">Causas do Risco</Label>
+                  <Controller
+                    name="causes"
+                    control={control}
+                    render={({ field }) => (
+                      <Textarea
+                        id="causes"
+                        {...field}
+                        className="mt-1"
+                        placeholder="Narre as prováveis causas que podem desencadear o risco. (uma por linha)"
+                        rows={4}
+                      />
+                    )}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="consequences">Consequências do Risco</Label>
+                  <Controller
+                    name="consequences"
+                    control={control}
+                    render={({ field }) => (
+                      <Textarea
+                        id="consequences"
+                        {...field}
+                        className="mt-1"
+                        placeholder="Narre as prováveis consequências caso o risco se materialize. (uma por linha)"
+                        rows={4}
+                      />
+                    )}
+                  />
+                </div>
             </div>
 
             {renderMultiSelectAccordion("categories", "Categorias", availableCategories.map(c => ({id: c, title: c})))}

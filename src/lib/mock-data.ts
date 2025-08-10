@@ -13,6 +13,8 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R001',
     name: 'Vulnerabilidade crítica de cibersegurança na plataforma',
+    causes: ['Software desatualizado', 'Configuração incorreta de firewall'],
+    consequences: ['Vazamento de dados de clientes', 'Perda de reputação', 'Multas regulatórias'],
     categories: ['Tecnológico', 'Segurança'],
     probability: { level: 2, label: 'Improvável' },
     impact: { level: 2, label: 'Menor' },
@@ -23,6 +25,8 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R002',
     name: 'Obsolescência da arquitetura de microserviços atual',
+    causes: ['Falta de investimento em modernização', 'Débito técnico acumulado'],
+    consequences: ['Dificuldade em implementar novas features', 'Aumento do custo de manutenção', 'Instabilidade do sistema'],
     categories: ['Tecnológico'],
     probability: { level: 4, label: 'Provável' },
     impact: { level: 4, label: 'Maior' },
@@ -33,6 +37,8 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R005',
     name: 'Mudanças no GDPR afetando funcionalidades core',
+    causes: ['Nova interpretação da lei por órgão regulador', 'Publicação de nova diretriz'],
+    consequences: ['Necessidade de redesenvolvimento de funcionalidades', 'Risco de não conformidade temporária'],
     categories: ['Regulatório', 'Legal'],
     probability: { level: 3, label: 'Possível' },
     impact: { level: 4, label: 'Maior' },
@@ -43,6 +49,8 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R006',
     name: 'Não conformidade com novas regulamentações de IA',
+    causes: ['Falta de clareza na nova legislação', 'Rápida evolução da tecnologia de IA'],
+    consequences: ['Interrupção do desenvolvimento de produtos de IA', 'Sanções legais'],
     categories: ['Regulatório', 'IA'],
     probability: { level: 4, label: 'Provável' },
     impact: { level: 3, label: 'Moderado' },
@@ -53,6 +61,8 @@ const risksData: Omit<Risk, 'level'>[] = [
   {
     id: 'R007',
     name: 'Entrada de Microsoft/Google no mercado de compliance',
+    causes: ['Aquisição de concorrente menor por um grande player', 'Lançamento de produto similar com forte investimento'],
+    consequences: ['Perda de market share', 'Pressão sobre preços', 'Aumento do custo de aquisição de clientes'],
     categories: ['Mercado'],
     probability: { level: 3, label: 'Possível' },
     impact: { level: 5, label: 'Catastrófico' },

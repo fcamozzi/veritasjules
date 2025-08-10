@@ -24,6 +24,8 @@ export interface Requirement {
 export type Risk = {
   id: string;
   name: string;
+  causes: string[];
+  consequences: string[];
   categories: string[];
   probability: {
     level: number;

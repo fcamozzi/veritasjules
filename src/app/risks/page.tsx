@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 import { RiskVisualizationChart } from "@/components/charts/risk-visualization-chart";
 import type { Risk } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2, FileUp, PlusCircle } from "lucide-react";
+import { Pencil, Trash2, FileUp, PlusCircle, Info } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -104,6 +104,7 @@ export default function RisksPage() {
                   <TableRow>
                     <TableHead className="w-[100px]">ID</TableHead>
                     <TableHead>Nome do Risco</TableHead>
+                    <TableHead>Causas e Consequências</TableHead>
                     <TableHead>Categorias</TableHead>
                     <TableHead>Probabilidade</TableHead>
                     <TableHead>Impacto</TableHead>
@@ -123,6 +124,29 @@ export default function RisksPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="font-medium">{risk.name}</TableCell>
+                      <TableCell>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                <Info className="h-4 w-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-xs text-sm">
+                              <div className="p-2">
+                                <h4 className="font-bold mb-2">Causas:</h4>
+                                <ul className="list-disc pl-4 mb-4">
+                                  {risk.causes.map((c, i) => <li key={i}>{c}</li>)}
+                                </ul>
+                                <h4 className="font-bold mb-2">Consequências:</h4>
+                                <ul className="list-disc pl-4">
+                                  {risk.consequences.map((c, i) => <li key={i}>{c}</li>)}
+                                </ul>
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      </TableCell>
                       <TableCell>{risk.categories.join(', ')}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className={cn("border", getProbabilityColor(risk.probability.level))}>
