@@ -25,6 +25,29 @@ const levelToColor = {
     'EXTREMO': 'hsl(var(--chart-5))',
 };
 
+const legendPayload = [
+    { value: 'Baixo', type: 'square', id: 'ID01', color: levelToColor['BAIXO'] },
+    { value: 'Médio', type: 'square', id: 'ID02', color: levelToColor['MÉDIO'] },
+    { value: 'Alto', type: 'square', id: 'ID03', color: levelToColor['ALTO'] },
+    { value: 'Extremo', type: 'square', id: 'ID04', color: levelToColor['EXTREMO'] },
+];
+
+const CustomLegend = (props: any) => {
+    // We receive props from Recharts Legend, but we only need to render our custom layout.
+    // This prevents unknown props like `iconSize` from being passed to the underlying div.
+    return (
+        <div className="flex justify-center items-center gap-4 mt-4 text-sm">
+            {legendPayload.map((entry) => (
+                <div key={entry.id} className="flex items-center gap-2">
+                    <div className="w-3 h-3" style={{ backgroundColor: entry.color }}></div>
+                    <span>{entry.value}</span>
+                </div>
+            ))}
+        </div>
+    );
+};
+
+
 export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
   const chartData = risks.map(risk => ({
     id: risk.id,
@@ -34,13 +57,6 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
     color: levelToColor[risk.level]
   }));
   
-  const legendPayload = [
-    { value: 'Baixo', type: 'square', id: 'ID01', color: levelToColor['BAIXO'] },
-    { value: 'Médio', type: 'square', id: 'ID02', color: levelToColor['MÉDIO'] },
-    { value: 'Alto', type: 'square', id: 'ID03', color: levelToColor['ALTO'] },
-    { value: 'Extremo', type: 'square', id: 'ID04', color: levelToColor['EXTREMO'] },
-  ];
-
   return (
     <Card>
         <CardHeader>
@@ -90,16 +106,7 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
                     return null;
                   }}
                 />
-                <Legend content={
-                    <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                        {legendPayload.map((entry) => (
-                            <div key={entry.id} className="flex items-center gap-2">
-                                <div className="w-3 h-3" style={{ backgroundColor: entry.color }}></div>
-                                <span>{entry.value}</span>
-                            </div>
-                        ))}
-                    </div>
-                } />
+                <Legend content={<CustomLegend />} />
                 <Bar dataKey="levelValue" radius={[4, 4, 0, 0]}>
                     {chartData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.color} />
