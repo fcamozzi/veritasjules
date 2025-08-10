@@ -13,6 +13,8 @@ import {
 import {
   ChartContainer,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 
 const chartData = [
@@ -54,6 +56,7 @@ export function PillarsChart() {
               />
               <YAxis />
               <Tooltip content={<ChartTooltipContent />} />
+              <ChartLegend content={<ChartLegendContent />} />
               <Bar dataKey="implementation" fill="var(--color-implementation)" radius={4} />
             </BarChart>
           </ResponsiveContainer>
