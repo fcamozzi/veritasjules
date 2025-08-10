@@ -15,12 +15,12 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const auth = getAuth(app);
+const auth = {}; // Mock auth object
 
 // Initialize Analytics if running in the browser
 if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
   try {
-    getAnalytics(app);
+    // getAnalytics(app);
   } catch (error) {
     console.warn("Could not initialize Firebase Analytics", error);
   }
