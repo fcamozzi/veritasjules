@@ -1,11 +1,14 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { useRouter } from 'next/navigation';
 import { mockCompletedAssessments } from '@/lib/mock-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 
 const levelColors: { [key: number]: string } = {
   0: 'bg-gray-400',
@@ -26,13 +29,21 @@ const getMaturityLevel = (score: number) => {
 };
 
 export default function LibraryPage() {
+  const router = useRouter();
+
   return (
     <div className="space-y-6">
-      <CardHeader className="px-0">
-        <CardTitle>Biblioteca de Autoavaliações</CardTitle>
-        <CardDescription>
-          Visualize e compare os resultados das autoavaliações de maturidade em gestão de riscos.
-        </CardDescription>
+       <CardHeader className="px-0 flex flex-row items-center justify-between">
+        <div>
+            <CardTitle>Biblioteca de Autoavaliações</CardTitle>
+            <CardDescription>
+            Visualize e compare os resultados das autoavaliações de maturidade em gestão de riscos.
+            </CardDescription>
+        </div>
+        <Button onClick={() => router.push('/assessment')}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Iniciar Nova Avaliação
+        </Button>
       </CardHeader>
       
       <Accordion type="multiple" defaultValue={mockCompletedAssessments.map(a => a.id)} className="w-full space-y-4">

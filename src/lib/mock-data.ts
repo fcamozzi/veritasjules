@@ -102,6 +102,8 @@ export const mockAssessmentPillars: AssessmentPillar[] = [
       { id: 'q1', question: 'A responsabilidade pela gestão de riscos está claramente definida e atribuída (ex: Comitê de Riscos)?' },
       { id: 'q2', question: 'Existe uma política de gestão de riscos formalizada, aprovada e comunicada?' },
       { id: 'q3', question: 'O apetite a risco da organização está definido e alinhado com a estratégia de negócios?' },
+      { id: 'q13', question: 'O programa de compliance possui um responsável (ex: Chief Compliance Officer) com autonomia e recursos adequados?' },
+      { id: 'q14', question: 'As métricas de desempenho de GRC (KPIs e KRIs) são reportadas e analisadas criticamente pela alta gestão?' },
     ],
   },
   {
@@ -109,8 +111,10 @@ export const mockAssessmentPillars: AssessmentPillar[] = [
     title: 'Cultura e Conscientização',
     questions: [
       { id: 'q4', question: 'A alta administração demonstra ativamente seu compromisso com a gestão de riscos (tone at the top)?' },
-      { id: 'q5', question: 'Existem programas de treinamento contínuo sobre riscos para os colaboradores?' },
-      { id: 'q6', question: 'A comunicação sobre riscos é transparente e encoraja os colaboradores a reportar preocupações?' },
+      { id: 'q5', question: 'Existem programas de treinamento contínuo sobre riscos e compliance para os colaboradores?' },
+      { id: 'q6', question: 'A comunicação sobre riscos é transparente e encoraja os colaboradores a reportar preocupações sem medo de retaliação?' },
+      { id: 'q15', question: 'Existe um canal de denúncias independente e eficaz, amplamente divulgado e com processo de investigação formal?' },
+      { id: 'q16', question: 'O desempenho em compliance e ética é um fator considerado nas avaliações de desempenho e promoções?' },
     ],
   },
   {
@@ -120,15 +124,19 @@ export const mockAssessmentPillars: AssessmentPillar[] = [
       { id: 'q7', question: 'O processo de identificação de riscos é sistemático e cobre todas as áreas críticas da organização?' },
       { id: 'q8', question: 'A metodologia de avaliação de riscos (probabilidade e impacto) é consistente e bem definida?' },
       { id: 'q9', question: 'Os planos de resposta aos riscos são documentados, monitorados e atualizados regularmente?' },
+      { id: 'q17', question: 'Existe um processo formal de Due Diligence de terceiros para avaliar riscos de corrupção, reputacionais e outros?' },
+      { id: 'q18', question: 'Os controles internos são testados periodicamente para garantir sua eficácia e adequação?' },
     ],
   },
     {
     id: 'p4',
     title: 'Tecnologia e Ferramentas',
     questions: [
-      { id: 'q10', question: 'A organização utiliza uma plataforma centralizada para registrar e monitorar os riscos?' },
+      { id: 'q10', question: 'A organização utiliza uma plataforma centralizada para registrar e monitorar os riscos, controles e planos de ação?' },
       { id: 'q11', question: 'Os principais indicadores de risco (KRIs) são monitorados por meio de dashboards ou relatórios automatizados?' },
       { id: 'q12', question: 'As ferramentas de gestão de riscos estão integradas com outros sistemas relevantes (ex: auditoria, compliance)?' },
+      { id: 'q19', question: 'A empresa utiliza automação (ex: RPA, IA) para monitorar transações e identificar potenciais violações de políticas?' },
+      { id: 'q20', question: 'Existe um sistema para gerenciar o ciclo de vida de políticas e procedimentos (criação, revisão, aprovação, comunicação)?' },
     ],
   },
 ];
