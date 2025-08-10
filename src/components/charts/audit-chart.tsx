@@ -1,6 +1,6 @@
 "use client"
 
-import { Line, LineChart, CartesianGrid, XAxis, Tooltip } from "recharts"
+import { Line, LineChart, CartesianGrid, XAxis, Tooltip, Legend } from "recharts"
 
 import {
   Card,
@@ -12,19 +12,31 @@ import {
 import {
   ChartContainer,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 
 const chartData = [
-  { quarter: "Q1", nonConformities: 12 },
-  { quarter: "Q2", nonConformities: 15 },
-  { quarter: "Q3", nonConformities: 8 },
-  { quarter: "Q4", nonConformities: 5 },
+  { quarter: "Q1 '23", nonConformities: 12, observations: 5, correctiveActions: 8 },
+  { quarter: "Q2 '23", nonConformities: 15, observations: 8, correctiveActions: 10 },
+  { quarter: "Q3 '23", nonConformities: 8, observations: 3, correctiveActions: 7 },
+  { quarter: "Q4 '23", nonConformities: 5, observations: 2, correctiveActions: 5 },
+  { quarter: "Q1 '24", nonConformities: 7, observations: 4, correctiveActions: 6 },
+  { quarter: "Q2 '24", nonConformities: 4, observations: 3, correctiveActions: 4 },
 ]
 
 const chartConfig = {
   nonConformities: {
     label: "Não Conformidades",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--chart-3))",
+  },
+  observations: {
+    label: "Observações",
+    color: "hsl(var(--chart-2))",
+  },
+  correctiveActions: {
+    label: "Ações Corretivas",
+    color: "hsl(var(--chart-1))",
   },
 }
 
@@ -33,16 +45,17 @@ export function AuditChart() {
     <Card>
       <CardHeader>
         <CardTitle>Resultados de Auditoria</CardTitle>
-        <CardDescription>Não conformidades por trimestre</CardDescription>
+        <CardDescription>Evolução de não conformidades, observações e ações corretivas por trimestre.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+        <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
           <LineChart
             accessibilityLayer
             data={chartData}
             margin={{
               left: 12,
               right: 12,
+              top: 10,
             }}
           >
             <CartesianGrid vertical={false} />
@@ -56,12 +69,28 @@ export function AuditChart() {
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
+             <Legend content={<ChartLegendContent />} />
             <Line
               dataKey="nonConformities"
               type="monotone"
               stroke="var(--color-nonConformities)"
               strokeWidth={2}
-              dot={false}
+              dot={true}
+            />
+             <Line
+              dataKey="observations"
+              type="monotone"
+              stroke="var(--color-observations)"
+              strokeWidth={2}
+              dot={true}
+            />
+             <Line
+              dataKey="correctiveActions"
+              type="monotone"
+              stroke="var(--color-correctiveActions)"
+              strokeWidth={2}
+              dot={true}
+              strokeDasharray="5 5"
             />
           </LineChart>
         </ChartContainer>
