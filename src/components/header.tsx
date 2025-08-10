@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import React from 'react';
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   PanelLeft,
   Search,
@@ -20,6 +21,8 @@ import {
   Landmark,
   Archive,
 } from "lucide-react";
+import { signOut } from 'firebase/auth';
+import { auth } from '@/firebase/config';
 
 import {
   Breadcrumb,
@@ -41,6 +44,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { useToast } from "@/hooks/use-toast";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -96,6 +100,27 @@ function BreadcrumbNav() {
 }
 
 export function AppHeader() {
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/login');
+      toast({
+        title: 'Logout bem-sucedido',
+        description: 'Você foi desconectado com segurança.',
+      });
+    } catch (error) {
+      console.error('Erro ao fazer logout:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Erro no Logout',
+        description: 'Não foi possível sair. Por favor, tente novamente.',
+      });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <Sheet>
@@ -157,7 +182,7 @@ export function AppHeader() {
             <span>Perfil</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
             <LogOut className="mr-2 h-4 w-4" />
             <span>Sair</span>
           </DropdownMenuItem>

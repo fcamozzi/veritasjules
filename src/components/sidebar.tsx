@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookCopy,
   GanttChartSquare,
@@ -18,6 +19,8 @@ import {
   Landmark,
   Archive,
 } from "lucide-react";
+import { signOut } from "firebase/auth";
+import { auth } from "@/firebase/config";
 
 import {
   Tooltip,
@@ -28,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -45,6 +49,26 @@ const navItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/login');
+      toast({
+        title: 'Logout bem-sucedido',
+        description: 'Você foi desconectado com segurança.',
+      });
+    } catch (error) {
+      console.error('Erro ao fazer logout:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Erro no Logout',
+        description: 'Não foi possível sair. Por favor, tente novamente.',
+      });
+    }
+  };
 
   return (
     <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
@@ -95,7 +119,7 @@ export function AppSidebar() {
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-muted-foreground">
+                <Button variant="ghost" size="icon" className="text-muted-foreground" onClick={handleLogout}>
                   <LogOut className="h-5 w-5" />
                    <span className="sr-only">Sair</span>
                 </Button>
