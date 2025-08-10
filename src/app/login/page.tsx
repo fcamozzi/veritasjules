@@ -67,7 +67,7 @@ export default function LoginPage() {
   };
   
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-blue-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-center mb-8">
             <h1 className="text-5xl font-bold text-primary tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12" />
@@ -75,7 +75,7 @@ export default function LoginPage() {
             </h1>
             <p className="text-muted-foreground mt-2 max-w-md">Bem-vindo à sua plataforma integrada de Governança, Risco e Compliance.</p>
         </div>
-      <Card className="w-full max-w-sm shadow-lg">
+      <Card className="w-full max-w-sm shadow-lg bg-card/80 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Acesse sua Conta</CardTitle>
           <CardDescription>
@@ -133,7 +133,7 @@ export default function LoginPage() {
                   <span className="w-full border-t"></span>
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-muted-foreground">Ou continue com</span>
+                  <span className="bg-card/80 px-2 text-muted-foreground">Ou continue com</span>
               </div>
             </div>
 
