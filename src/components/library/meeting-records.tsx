@@ -1,6 +1,6 @@
 "use client";
 
-import { File, MoreHorizontal, PlusCircle, Search } from "lucide-react";
+import { File, MoreHorizontal, Upload, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +23,8 @@ import { CardDescription } from "../ui/card";
 import { Input } from "../ui/input";
 
 export function MeetingRecords() {
+    const sortedRecords = [...mockMeetingRecords].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -37,9 +39,9 @@ export function MeetingRecords() {
                         </span>
                     </Button>
                     <Button size="sm" className="h-8 gap-1">
-                        <PlusCircle className="h-3.5 w-3.5" />
+                        <Upload className="h-3.5 w-3.5" />
                         <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                        Adicionar Registro
+                        Fazer Upload
                         </span>
                     </Button>
                 </div>
@@ -64,7 +66,7 @@ export function MeetingRecords() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {mockMeetingRecords.map((item) => (
+                    {sortedRecords.map((item) => (
                     <TableRow key={item.id}>
                         <TableCell className="font-medium">{item.title}</TableCell>
                         <TableCell>{item.date}</TableCell>
