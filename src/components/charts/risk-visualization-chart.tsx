@@ -66,7 +66,7 @@ export function RiskVisualizationChart({ risks }: RiskVisualizationChartProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="overflow-x-auto min-w-[600px]">
+            <div className="overflow-x-auto min-w-[300px] md:min-w-[600px]">
                 <ResponsiveContainer width="100%" height={350}>
                 <BarChart 
                     accessibilityLayer 

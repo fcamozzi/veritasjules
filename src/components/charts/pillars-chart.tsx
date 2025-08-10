@@ -43,7 +43,7 @@ export function PillarsChart() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height={300}>
             <BarChart accessibilityLayer data={chartData}>
               <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
               <XAxis
@@ -51,7 +51,6 @@ export function PillarsChart() {
                 tickLine={false}
                 tickMargin={10}
                 axisLine={false}
-                tickFormatter={(value) => value.slice(0, 3)}
               />
               <YAxis />
               <Tooltip content={<ChartTooltipContent />} />
