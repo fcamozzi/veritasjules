@@ -65,7 +65,14 @@
     @apply border-border;
   }
   body {
-    @apply bg-gradient-to-br from-gray-900 to-gray-100 text-foreground;
+    @apply text-foreground;
+  }
+  body.login-page-background {
+    background-image: url('https://storage.googleapis.com/gemini-prod-us-central1-gd-scratch-0/img/560f5802-f274-4b95-a50e-7440e6918d2d.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.8);
   }
   .recharts-cartesian-axis-tick, .recharts-legend-item {
     @apply font-semibold text-foreground;
@@ -93,5 +100,3 @@
     background: hsl(var(--primary) / 0.7);
   }
 }
-
-    

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { signInWithEmailAndPassword } from '@/firebase/config';
@@ -25,6 +25,13 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+
+  useEffect(() => {
+    document.body.classList.add('login-page-background');
+    return () => {
+      document.body.classList.remove('login-page-background');
+    };
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,14 +75,7 @@ export default function LoginPage() {
   };
   
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen p-4">
-      <Image
-        src="https://mcdn.wallpapersafari.com/medium/29/25/ByNGVq.jpg"
-        alt="Background"
-        layout="fill"
-        objectFit="cover"
-        className="-z-10 filter brightness-50"
-      />
+    <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <div className="z-10 text-center mb-8">
             <h1 className="text-5xl font-bold text-gray-300 tracking-wider flex items-center justify-center gap-3">
                 <ShieldCheck className="h-12 w-12 text-primary" />
@@ -174,4 +174,3 @@ export default function LoginPage() {
     </div>
   );
 }
-    
