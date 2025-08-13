@@ -13,15 +13,6 @@ import { PlusCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MeetingRecords } from '@/components/library/meeting-records';
 
-const levelColors: { [key: number]: string } = {
-  0: 'bg-gray-400',
-  1: 'bg-red-500',
-  2: 'bg-orange-500',
-  3: 'bg-yellow-500',
-  4: 'bg-blue-500',
-  5: 'bg-green-500',
-};
-
 const getMaturityLevel = (score: number) => {
   if (score >= 90) return { label: 'Otimizado', color: 'bg-green-500', value: 5 };
   if (score >= 70) return { label: 'Gerenciado', color: 'bg-blue-500', value: 4 };

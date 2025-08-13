@@ -3,7 +3,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { signInWithEmailAndPassword } from '@/firebase/config';
 import { auth } from '@/firebase/config';
 import { Button } from '@/components/ui/button';
@@ -48,21 +47,26 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/dashboard');
-    } catch (error: any) {
-      console.error('Erro no login:', error.code, error.message);
+    } catch (error: unknown) {
       let errorMessage = 'Ocorreu um erro ao tentar fazer login. Por favor, tente novamente.';
-      switch (error.code) {
-        case 'auth/user-not-found':
-        case 'auth/wrong-password':
-        case 'auth/invalid-credential':
-          errorMessage = 'Login ou senha inválidos. Por favor, tente novamente.';
-          break;
-        case 'auth/invalid-email':
-          errorMessage = 'Formato de login inválido.';
-          break;
-        case 'auth/too-many-requests':
-          errorMessage = 'Muitas tentativas de login falhas. Por favor, tente novamente mais tarde.';
-          break;
+      if (error instanceof Error && 'code' in error) {
+        const firebaseError = error as { code: string; message: string };
+        console.error('Erro no login:', firebaseError.code, firebaseError.message);
+        switch (firebaseError.code) {
+          case 'auth/user-not-found':
+          case 'auth/wrong-password':
+          case 'auth/invalid-credential':
+            errorMessage = 'Login ou senha inválidos. Por favor, tente novamente.';
+            break;
+          case 'auth/invalid-email':
+            errorMessage = 'Formato de login inválido.';
+            break;
+          case 'auth/too-many-requests':
+            errorMessage = 'Muitas tentativas de login falhas. Por favor, tente novamente mais tarde.';
+            break;
+        }
+      } else {
+        console.error('Erro no login:', error);
       }
       toast({
         variant: 'destructive',

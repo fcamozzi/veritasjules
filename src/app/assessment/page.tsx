@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle, AlertTriangle, Info, ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
+import { CheckCircle, Info, ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { TermTooltip } from '@/components/term-tooltip';

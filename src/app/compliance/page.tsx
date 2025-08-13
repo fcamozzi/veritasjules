@@ -59,7 +59,7 @@ export default function CompliancePillarsPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-foreground">
           <p>
-            A palavra "Compliance" vem do verbo em inglês "to comply", que significa agir de acordo com uma regra, uma instrução ou um comando. No mundo corporativo, <strong className="text-foreground">Compliance é o conjunto de disciplinas para fazer cumprir as normas</strong> legais e regulamentares, as políticas e as diretrizes estabelecidas para o negócio, bem como evitar, detectar e tratar quaisquer desvios ou inconformidades que possam ocorrer.
+            A palavra &quot;Compliance&quot; vem do verbo em inglês &quot;to comply&quot;, que significa agir de acordo com uma regra, uma instrução ou um comando. No mundo corporativo, <strong className="text-foreground">Compliance é o conjunto de disciplinas para fazer cumprir as normas</strong> legais e regulamentares, as políticas e as diretrizes estabelecidas para o negócio, bem como evitar, detectar e tratar quaisquer desvios ou inconformidades que possam ocorrer.
           </p>
           <p>
             Sua origem como instrumento de controle interno remonta ao início do século XX nos Estados Unidos, com a criação do Banco Central Americano (FED) em 1913. No entanto, ganhou força globalmente a partir da década de 1970 com leis como o FCPA (Foreign Corrupt Practices Act), que visava combater a corrupção por empresas americanas no exterior. Hoje, é um elemento central da <strong className="text-foreground">Governança, Risco e Compliance (GRC)</strong>.

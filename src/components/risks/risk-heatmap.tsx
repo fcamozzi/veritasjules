@@ -72,7 +72,7 @@ export function RiskHeatmap({ risks }: RiskHeatmapProps) {
                             {cellRisks.length > 0 ? (
                                 <ul className="list-disc pl-4 text-muted-foreground">
                                 {cellRisks.map((risk) => (
-                                    <li key={risk.id}>{risk.risk}</li>
+                                    <li key={risk.id}>{risk.name}</li>
                                 ))}
                                 </ul>
                             ) : (
