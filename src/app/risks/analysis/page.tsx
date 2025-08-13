@@ -68,7 +68,7 @@ export default function AnalysisPage() {
 
   const parsedReport = useMemo(() => {
     if (!report) return null;
-    if (report.startsWith("Nenhuma inconsistência")) return [[{ type: 'text' as 'text', content: report }]];
+    if (report.startsWith("Nenhuma inconsistência")) return [[{ type: 'text', content: report }]];
     return parseReport(report);
   }, [report]);
 

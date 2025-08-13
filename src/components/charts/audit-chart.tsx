@@ -13,7 +13,6 @@ import {
 import {
   ChartContainer,
   ChartTooltipContent,
-  ChartLegend,
   ChartLegendContent,
 } from "@/components/ui/chart"
 

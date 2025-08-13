@@ -27,10 +27,9 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import type { ActionPlan } from '@/lib/types';
 import { Save, CalendarIcon } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useActionPlans } from '@/contexts/action-plan-context';
-import { format, parseISO } from 'date-fns';
+import { format } from 'date-fns';
 
 const availableStatuses = ['Existente', 'Em Implantação', 'Implantados', 'Sobrestados'];
 
@@ -51,7 +50,6 @@ interface ActionPlanFormModalProps {
 
 export function ActionPlanFormModal({ plan, isOpen, onClose }: ActionPlanFormModalProps) {
   const { updateActionPlan } = useActionPlans();
-  const { toast } = useToast();
   
   const {
     control,

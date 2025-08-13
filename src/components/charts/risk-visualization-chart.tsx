@@ -32,9 +32,7 @@ const legendPayload = [
     { value: 'Extremo', type: 'square', id: 'ID04', color: levelToColor['EXTREMO'] },
 ];
 
-const CustomLegend = (props: any) => {
-    // We receive props from Recharts Legend, but we only need to render our custom layout.
-    // This prevents unknown props like `iconSize` from being passed to the underlying div.
+const CustomLegend = () => {
     return (
         <div className="flex justify-center items-center gap-4 mt-4 text-sm">
             {legendPayload.map((entry) => (

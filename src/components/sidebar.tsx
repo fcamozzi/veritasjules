@@ -11,7 +11,6 @@ import {
   Lightbulb,
   LogOut,
   SearchX,
-  Settings,
   Siren,
   Trash2,
   User,
@@ -29,7 +28,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
 

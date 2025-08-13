@@ -87,7 +87,7 @@ function BreadcrumbNav() {
             <Link href="/dashboard">Dashboard</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
-        {breadcrumbs.map((crumb, index) => (
+        {breadcrumbs.map((crumb) => (
           (crumb.label.toLowerCase() !== 'dashboard') && <React.Fragment key={crumb.href}>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
